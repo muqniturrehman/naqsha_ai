@@ -29,7 +29,7 @@ class Features:
     has_tv_lounge: bool
     has_car_porch: bool
     has_servant_quarter: bool
-    has_sehan: bool | None             # None when extracted from a Brief
+    has_sehan: bool | None             # None when the brief does not ask
     kitchen_position: str | None       # "front" | "middle" | "rear" | None
     covered_ratio: float | None        # 0..1, None for Brief
 
@@ -86,7 +86,9 @@ def features_from_brief(brief: Brief, plot: Plot) -> Features:
         has_tv_lounge=brief.needs_tv_lounge,
         has_car_porch=brief.needs_car_porch,
         has_servant_quarter=brief.needs_servant_quarter,
-        has_sehan=None,              # brief does not say
+        # A brief that asks for a sehan is a real preference; one that does
+        # not mention it says nothing either way.
+        has_sehan=True if brief.needs_sehan else None,
         kitchen_position=None,       # brief does not say
         covered_ratio=None,
     )

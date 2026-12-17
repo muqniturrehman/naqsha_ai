@@ -7,6 +7,7 @@ import {
   Loader2,
   Lock,
   PenSquare,
+  Presentation,
   Redo2,
   Square,
   Undo2,
@@ -37,24 +38,27 @@ function Stepper() {
   const running = useStore((s) => s.gen.running);
   const hasPlan = useStore((s) => s.plan != null);
   const setUi = useStore((s) => s.setUi);
-  const current = running ? 1 : screen === 'workspace' ? 2 : 0;
-  const compact = screen === 'workspace' && !running;
-  const steps = ['Brief', 'Generate', 'Edit & Export'];
+  const current = running ? 1 : screen === 'present' ? 3 : screen === 'workspace' ? 2 : 0;
+  const compact = screen !== 'landing' && !running;
+  const steps = ['Brief', 'Generate', 'Edit', 'Present'];
+  const target = ['landing', null, 'workspace', 'present'] as const;
   return (
     <ol className="hidden items-center gap-1 lg:flex" aria-label="Progress">
       {steps.map((label, i) => {
         const done = i < current;
         const on = i === current;
-        const clickable = !running && ((i === 0 && screen === 'workspace') || (i === 2 && hasPlan && screen === 'landing'));
+        const dest = target[i];
+        const clickable = !running && dest !== null && dest !== screen && (i === 0 || hasPlan);
         return (
           <li key={label} className="flex items-center gap-1">
             {i > 0 && <span className={`h-px ${compact ? 'w-3' : 'w-6'} ${done || on ? 'bg-brand' : 'bg-line'}`} />}
             <button
               disabled={!clickable}
-              onClick={() => setUi({ screen: i === 0 ? 'landing' : 'workspace' })}
+              onClick={() => dest && setUi({ screen: dest })}
               title={label}
+              data-step={label}
               className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${
-                on ? 'bg-brand text-white' : done ? 'text-brand hover:bg-brand-50' : 'text-ink-muted'
+                on ? 'bg-brand text-white' : done || clickable ? 'text-brand hover:bg-brand-50' : 'text-ink-muted'
               } disabled:cursor-default`}
             >
               <span
@@ -64,7 +68,7 @@ function Stepper() {
               >
                 {i + 1}
               </span>
-              {(!compact || on) && label}
+              {label}
             </button>
           </li>
         );
@@ -93,6 +97,7 @@ export function TopBar() {
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inWorkspace = screen === 'workspace' && !running;
+  const inPresent = screen === 'present' && !running;
 
   async function exportPdf() {
     if (!plan) return;
@@ -100,7 +105,7 @@ export function TopBar() {
     setError(null);
     try {
       let snapshot: string | null = null;
-      if (canvasView !== '2d') {
+      if (canvasView !== '2d' || inPresent) {
         const grab = (window as unknown as { __naqshaSnapshot?: () => string | null }).__naqshaSnapshot;
         if (typeof grab === 'function') snapshot = grab();
       }
@@ -153,7 +158,7 @@ export function TopBar() {
         <button onClick={() => !readOnly && !running && setUi({ screen: 'landing' })} title="Home">
           <Logo />
         </button>
-        {inWorkspace && (
+        {(inWorkspace || inPresent) && (
           <>
             <span className="h-5 w-px bg-line" />
             <label className="group flex min-w-0 items-center gap-1 rounded-md px-1.5 py-1 hover:bg-surface-hover">
@@ -228,6 +233,28 @@ export function TopBar() {
               </span>
             )}
           </>
+        )}
+        {inPresent && (
+          <>
+            <button className="btn" onClick={() => setUi({ screen: 'workspace' })}>
+              <PenSquare className="h-4 w-4" /> Back to editor
+            </button>
+            {!readOnly && <ShareButton />}
+            <button className="btn-primary whitespace-nowrap" disabled={!plan || exporting} onClick={exportPdf}>
+              {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
+              Export PDF
+            </button>
+          </>
+        )}
+        {inWorkspace && (
+          <button
+            className="btn !border-brand/30 !text-brand"
+            onClick={() => setUi({ screen: 'present' })}
+            data-testid="open-present"
+            title="Full-screen showcase of this design"
+          >
+            <Presentation className="h-4 w-4" /> Present
+          </button>
         )}
         {screen === 'landing' && !running && <SaveLoadMenu />}
       </div>

@@ -25,7 +25,6 @@ export function ViewMenu() {
             onChange={(e) => setView(t.key, e.target.checked)}
           />
           {t.label}
-          {t.key === 'furniture' && <span className="text-ink-muted">(Phase 8)</span>}
         </label>
       ))}
       <label className="toggle">

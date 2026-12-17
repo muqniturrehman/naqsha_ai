@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Plan } from '@/types/plan';
 import { buildScene, DEFAULT_WALL_HEIGHT_FT, WALL_THICKNESS_FT } from './scene3d';
+import { ensureFurnished } from './furniture';
 
 // Minimal plan with one room + one door on its south wall. We skip the
 // heavy Pydantic shape — buildScene only reads fields it needs.
@@ -78,8 +79,10 @@ describe('buildScene', () => {
   });
 
   it('picks up furniture for the bedroom', () => {
-    const scene = buildScene(onePlan());
-    expect(scene.furniture.some((f) => f.kind === 'bed')).toBe(true);
+    // Furniture lives in plan.furniture; the editor fills it on load.
+    expect(buildScene(onePlan()).furniture.length).toBe(0);
+    const scene = buildScene(ensureFurnished(onePlan()));
+    expect(scene.furniture.some((f) => f.kind === 'double_bed')).toBe(true);
   });
 });
 
@@ -100,7 +103,7 @@ describe('furniture placement (pre-demo)', () => {
       ], stairs: [] }],
       walls: [], openings: [], furniture: [],
     } as unknown as Parameters<typeof buildScene>[0];
-    const scene = buildScene(plan);
+    const scene = buildScene(ensureFurnished(plan));
     const rooms = Object.fromEntries(scene.slabs.map((s) => [s.roomId, s]));
     expect(scene.furniture.length).toBeGreaterThan(10);
     for (const f of scene.furniture) {

@@ -3,6 +3,13 @@
 Read this together with `CLAUDE.md` (project rules — still binding) and the
 "Pre-demo upgrade" section at the end of `docs/decisions.md`.
 
+## 0. Update (17 Dec, late): branch `demo-overhaul`
+
+Realistic layouts, architectural 2D plan, editable furniture (2D + 3D),
+shared-wall resizing, room swap, and a **Present** screen. See the
+"Demo overhaul" section at the end of `docs/decisions.md` and the new
+`docs/demo_script.md`. Landing cards are now 2-bed ground floors.
+
 ## 1. Current state
 
 - **Investor demo is 18 Dec 2026.** Priority now is a stable demo, not new features.

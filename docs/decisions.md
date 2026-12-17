@@ -714,3 +714,49 @@ screenshotting it in a headless browser in demo mode (no API key).
 - PDF uses matplotlib's default font, which has no Urdu glyphs.
 - Share links work wherever the server is reachable (same machine / LAN
   for a laptop demo).
+
+## Demo overhaul (17 Dec 2026, evening)
+
+Feedback after the first run-through: plans looked unrealistic, the canvas
+could not really adjust rooms, the UI did not show off. Changes:
+
+- **Realistic library** (`app/scripts/generate_library.py`). Five new base
+  layouts for 25×45: 5 ft open front strip + 4 ft rear yard (the provisional
+  setbacks now pass), 10×17 ft car porch, 4 ft stair, realistic room sizes.
+  A 25×45 plot cannot fit three habitable bedrooms *and* a drawing room on
+  one floor with setbacks, so the ground floor has two bedrooms (three with a
+  front guest bedroom instead of a drawing room). Landing cards changed to
+  match; demo cache rebuilt. **Decision:** realistic 2-bed ground floors over
+  cramped 3-bed ones; multi-storey is the real answer (data model supports
+  floors, UI does not yet).
+- **Windows avoid party walls.** Side walls on the plot boundary are shared
+  with neighbours in a Lahore row; windows/ventilators now prefer front, rear
+  and sehan walls and use a side wall only as a last resort.
+- **Retrieval honours "sehan".** `features_from_brief` ignored
+  `needs_sehan` (pre-existing bug), so every card got the same layout.
+- **2D plan drawn as a drawing.** Poché walls (9"/4.5"), floor finishes,
+  road band, lawn/yard, stair treads, door leaves and swings, windows,
+  dimension lines, setback lines. Doors/windows are hidden while the derived
+  walls are stale (`lib/wallSig.ts`) instead of drawn in the wrong place.
+- **Furniture is data.** `plan.furniture` (already in the schema) is filled
+  on load (`lib/furniture.ts`), drawn in 2D and 3D from the same items, and
+  editable: catalogue, drag, rotate (R), duplicate, delete, auto-furnish.
+  Furniture is a visual aid; no compliance rule reads it.
+- **Editing.** Dragging a room edge moves the *shared wall*: rooms on the
+  other side resize with it (refused below 3 ft). Dropping a room on another
+  swaps them. Furniture follows its room.
+- **Present screen** (stepper step 4): full-screen showcase for clients and
+  investors. Not a mode — same plan, same checks, different layout.
+- Renamed advice rule title to "Drawing room and TV lounge should each have
+  an exterior window" (it always checked both types).
+
+### Known limitations (updated)
+
+- Cost and material quantities are indicative thumb rules.
+- Ground floor only in the UI; three bedrooms need a front guest room.
+- The TV lounge in the "family" layout is an inner room with no exterior
+  window — flagged honestly as an advice point (real houses use a skylight).
+- All LDA numeric limits are still Provisional (`verified: false`).
+- The PDF plan page still uses the simpler coloured-box drawing (no
+  furniture); PDF font has no Urdu glyphs.
+- Share links work wherever the server is reachable.

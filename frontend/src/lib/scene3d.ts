@@ -8,6 +8,7 @@
 import type { Plan, Opening, Wall } from '@/types/plan';
 import { roomBounds, rooms as planRooms } from './geometry';
 import { roomColor } from './roomColors';
+import { worldPieces } from './furniture';
 
 export const DEFAULT_WALL_HEIGHT_FT = 10;
 export const WALL_THICKNESS_FT = 0.5;      // ~6" nominal
@@ -241,162 +242,29 @@ function openingsOnEdge(
   return matched;
 }
 
-// ---------- Furniture presets ----------
-//
-// Approximate, axis-aligned blocks placed by anchor rules (visual aid, not
-// interior design). `ox`/`oz` shift a piece from its anchor (ft, +x right,
-// +z towards the rear), `y0` lifts it off the floor, `shape` picks the mesh.
-// A piece that would poke outside its room is skipped.
-
-type Anchor =
-  | 'centre' | 'front' | 'back' | 'left' | 'right'
-  | 'front-left' | 'front-right' | 'back-left' | 'back-right';
-
-interface FurnitureSpec {
-  kind: string;
-  color: string;
-  wFt: number;                // width along room x
-  dFt: number;                // depth along room z
-  hFt: number;                // height
-  anchor?: Anchor;
-  ox?: number;
-  oz?: number;
-  y0?: number;
-  shape?: 'box' | 'cyl' | 'sphere';
-}
-
-const WOOD = '#8b5e3c';
-const FABRIC = '#c9b8a6';
-const LINEN = '#f4efe6';
-
-function bedSet(bedW: number, quilt: string): FurnitureSpec[] {
-  return [
-    { kind: 'bed', color: WOOD, wFt: bedW, dFt: 6.5, hFt: 1.4, anchor: 'back' },
-    { kind: 'mattress', color: LINEN, wFt: bedW - 0.2, dFt: 6.3, hFt: 0.5, anchor: 'back', oz: -0.1, y0: 1.4 },
-    { kind: 'quilt', color: quilt, wFt: bedW, dFt: 3.8, hFt: 0.12, anchor: 'back', oz: -2.6, y0: 1.85 },
-    { kind: 'headboard', color: WOOD, wFt: bedW + 0.4, dFt: 0.35, hFt: 3.6, anchor: 'back' },
-    { kind: 'pillow', color: '#ffffff', wFt: bedW / 2 - 0.4, dFt: 1.2, hFt: 0.4, anchor: 'back', ox: -bedW / 4, oz: -0.5, y0: 1.9 },
-    { kind: 'pillow', color: '#ffffff', wFt: bedW / 2 - 0.4, dFt: 1.2, hFt: 0.4, anchor: 'back', ox: bedW / 4, oz: -0.5, y0: 1.9 },
-    { kind: 'side_table', color: WOOD, wFt: 1.4, dFt: 1.4, hFt: 2, anchor: 'back', ox: -(bedW / 2 + 1.1) },
-    { kind: 'side_table', color: WOOD, wFt: 1.4, dFt: 1.4, hFt: 2, anchor: 'back', ox: bedW / 2 + 1.1 },
-    { kind: 'wardrobe', color: '#a47551', wFt: 4, dFt: 2, hFt: 7, anchor: 'front-right' },
-  ];
-}
-
-function sofaSet(color: string): FurnitureSpec[] {
-  return [
-    { kind: 'sofa', color, wFt: 7, dFt: 3, hFt: 1.4, anchor: 'back' },
-    { kind: 'sofa_back', color, wFt: 7, dFt: 0.8, hFt: 2.8, anchor: 'back' },
-    { kind: 'armchair', color, wFt: 2.8, dFt: 2.8, hFt: 1.4, anchor: 'left', oz: 0.5 },
-    { kind: 'armchair', color, wFt: 2.8, dFt: 2.8, hFt: 1.4, anchor: 'right', oz: 0.5 },
-    { kind: 'rug', color: '#b45309', wFt: 7, dFt: 5, hFt: 0.03, anchor: 'centre' },
-    { kind: 'coffee_table', color: WOOD, wFt: 3.5, dFt: 2, hFt: 1.3, anchor: 'centre' },
-  ];
-}
-
-const FURNITURE: Record<string, FurnitureSpec[]> = {
-  bedroom: bedSet(4.5, '#7c9cbf'),
-  master_bedroom: bedSet(6, '#9b4d5e'),
-  servant_quarter: [
-    { kind: 'bed', color: WOOD, wFt: 3.5, dFt: 6.5, hFt: 1.6, anchor: 'back-left' },
-    { kind: 'mattress', color: LINEN, wFt: 3.3, dFt: 6.3, hFt: 0.4, anchor: 'back-left', y0: 1.6 },
-  ],
-  drawing_room: sofaSet('#7f1d1d'),
-  tv_lounge: [
-    ...sofaSet('#475569').filter((f) => f.kind !== 'armchair'),
-    { kind: 'tv_unit', color: '#3f3f46', wFt: 6, dFt: 1.4, hFt: 1.8, anchor: 'front' },
-    { kind: 'tv', color: '#0a0a0a', wFt: 4.6, dFt: 0.2, hFt: 2.6, anchor: 'front', oz: 0.3, y0: 2.2 },
-  ],
-  dining: [
-    { kind: 'table_top', color: WOOD, wFt: 5.5, dFt: 3, hFt: 0.15, anchor: 'centre', y0: 2.35 },
-    { kind: 'table_base', color: '#5b3a24', wFt: 4, dFt: 1, hFt: 2.35, anchor: 'centre' },
-    ...[-1.8, 0, 1.8].flatMap((ox) => [
-      { kind: 'chair', color: FABRIC, wFt: 1.4, dFt: 1.4, hFt: 1.5, anchor: 'centre' as Anchor, ox, oz: 2.2 },
-      { kind: 'chair', color: FABRIC, wFt: 1.4, dFt: 1.4, hFt: 1.5, anchor: 'centre' as Anchor, ox, oz: -2.2 },
-    ]),
-  ],
-  kitchen: [
-    { kind: 'counter', color: '#e7e5e4', wFt: 2, dFt: 8, hFt: 2.9, anchor: 'left' },
-    { kind: 'counter', color: '#e7e5e4', wFt: 6, dFt: 2, hFt: 2.9, anchor: 'back' },
-    { kind: 'stove', color: '#1f2937', wFt: 1.8, dFt: 2, hFt: 0.15, anchor: 'back', y0: 2.9 },
-    { kind: 'fridge', color: '#d4d4d8', wFt: 2.4, dFt: 2.3, hFt: 6, anchor: 'front-right' },
-  ],
-  bathroom: [
-    { kind: 'wc', color: '#fafafa', wFt: 1.5, dFt: 2.2, hFt: 1.4, anchor: 'back-left' },
-    { kind: 'basin', color: '#fafafa', wFt: 1.8, dFt: 1.4, hFt: 2.8, anchor: 'back-right' },
-    { kind: 'shower', color: '#cbd5e1', wFt: 3, dFt: 3, hFt: 0.15, anchor: 'front-left' },
-  ],
-  attached_bath: [
-    { kind: 'wc', color: '#fafafa', wFt: 1.5, dFt: 2.2, hFt: 1.4, anchor: 'back-left' },
-    { kind: 'basin', color: '#fafafa', wFt: 1.8, dFt: 1.4, hFt: 2.8, anchor: 'back-right' },
-    { kind: 'shower', color: '#cbd5e1', wFt: 3, dFt: 3, hFt: 0.15, anchor: 'front-left' },
-  ],
-  car_porch: [
-    { kind: 'car', color: '#1e3a5f', wFt: 5.8, dFt: 13, hFt: 2.2, anchor: 'centre', y0: 0.7 },
-    { kind: 'car_cabin', color: '#93c5fd', wFt: 5.2, dFt: 6.5, hFt: 1.7, anchor: 'centre', oz: 0.6, y0: 2.9 },
-    ...[-2.6, 2.6].flatMap((ox) =>
-      [-4.2, 4.2].map((oz) => ({
-        kind: 'wheel', color: '#111827', wFt: 0.7, dFt: 2.1, hFt: 2.1, anchor: 'centre' as Anchor, ox, oz,
-      })),
-    ),
-  ],
-  lawn: [
-    { kind: 'tree_trunk', color: '#6b4423', wFt: 0.7, dFt: 0.7, hFt: 5, anchor: 'back-left', shape: 'cyl' },
-    { kind: 'tree_crown', color: '#2f7d32', wFt: 5, dFt: 5, hFt: 5, anchor: 'back-left', y0: 5, shape: 'sphere' },
-    { kind: 'shrub', color: '#3f9142', wFt: 2.2, dFt: 2.2, hFt: 2.2, anchor: 'front-right', shape: 'sphere' },
-  ],
-  open_courtyard: [
-    { kind: 'charpai', color: '#c8a06a', wFt: 3.2, dFt: 6.2, hFt: 1.5, anchor: 'centre' },
-    { kind: 'planter', color: '#b45309', wFt: 1.6, dFt: 1.6, hFt: 1.4, anchor: 'back-left', shape: 'cyl' },
-    { kind: 'plant', color: '#2f7d32', wFt: 2, dFt: 2, hFt: 2, anchor: 'back-left', y0: 1.3, shape: 'sphere' },
-    { kind: 'planter', color: '#b45309', wFt: 1.6, dFt: 1.6, hFt: 1.4, anchor: 'front-right', shape: 'cyl' },
-    { kind: 'plant', color: '#2f7d32', wFt: 2, dFt: 2, hFt: 2, anchor: 'front-right', y0: 1.3, shape: 'sphere' },
-  ],
-  store: [
-    { kind: 'shelf', color: '#a8a29e', wFt: 1.5, dFt: 4.5, hFt: 6.5, anchor: 'left' },
-  ],
-  prayer_room: [
-    { kind: 'prayer_mat', color: '#166534', wFt: 2.4, dFt: 4, hFt: 0.04, anchor: 'centre' },
-    { kind: 'bookshelf', color: WOOD, wFt: 3, dFt: 1, hFt: 4, anchor: 'back' },
-  ],
-  lobby: [
-    { kind: 'console', color: WOOD, wFt: 1.2, dFt: 3.5, hFt: 2.6, anchor: 'left' },
-  ],
-};
-
-function furnitureFor(
-  rect: { x: number; y: number; w: number; h: number },
-  roomId: string,
-  type: string,
-): FurnitureBox[] {
-  const specs = FURNITURE[type];
-  if (!specs) return [];
+/** Stepped blocks rising along the stair's long side (visual only). */
+function stairSteps(rect: { x: number; y: number; w: number; h: number }, roomId: string): FurnitureBox[] {
+  const alongY = rect.h >= rect.w;
+  const L = alongY ? rect.h : rect.w;
+  const tread = 0.85;
+  const riser = 0.6;
+  const n = Math.max(2, Math.floor((L - 0.6) / tread));
   const out: FurnitureBox[] = [];
-  const M = 0.5;   // gap to walls
-  for (const s of specs) {
-    const wFt = s.wFt;
-    const dFt = s.dFt;
-    if (wFt > rect.w - 2 * M + 1e-6 || dFt > rect.h - 2 * M + 1e-6) continue;
-    let cx = rect.x + rect.w / 2;
-    let cy = rect.y + rect.h / 2;
-    const a = s.anchor ?? 'centre';
-    if (a.includes('back')) cy = rect.y + rect.h - dFt / 2 - M;
-    if (a.includes('front')) cy = rect.y + dFt / 2 + M;
-    if (a.includes('left')) cx = rect.x + wFt / 2 + M;
-    if (a.includes('right')) cx = rect.x + rect.w - wFt / 2 - M;
-    cx += s.ox ?? 0;
-    cy += s.oz ?? 0;
-    // Skip pieces that would poke out of the room.
-    if (cx - wFt / 2 < rect.x + 0.2 || cx + wFt / 2 > rect.x + rect.w - 0.2) continue;
-    if (cy - dFt / 2 < rect.y + 0.2 || cy + dFt / 2 > rect.y + rect.h - 0.2) continue;
+  for (let i = 0; i < n; i += 1) {
+    const h = riser * (i + 1);
+    // Steps rise from the rear end towards the front (matches the 2D "UP" arrow).
+    const t = L - 0.3 - (i + 0.5) * tread;
     out.push({
-      cx, cy,
-      cz: (s.y0 ?? 0) + s.hFt / 2,
-      sx: wFt, sz: dFt, sy: s.hFt,
-      color: s.color,
+      cx: alongY ? rect.x + rect.w / 2 : rect.x + 0.3 + (i + 0.5) * tread,
+      cy: alongY ? rect.y + t : rect.y + rect.h / 2,
+      cz: h / 2,
+      sx: alongY ? rect.w - 0.4 : tread,
+      sz: alongY ? tread : rect.h - 0.4,
+      sy: h,
+      color: i % 2 ? '#d6d3d1' : '#e7e5e4',
       roomId,
-      kind: s.kind,
-      shape: s.shape ?? 'box',
+      kind: 'step',
+      shape: 'box',
     });
   }
   return out;
@@ -427,7 +295,7 @@ export function buildScene(
       type: room.type,
     });
 
-    furniture.push(...furnitureFor(rect, room.id, room.type));
+    if (room.type === 'stair') furniture.push(...stairSteps(rect, room.id));
 
     const edges = roomEdges(rect, plot);
     for (const e of edges) {
@@ -462,6 +330,24 @@ export function buildScene(
           });
         }
       }
+    }
+  }
+
+  // Furniture comes from plan.furniture (the same pieces the 2D plan shows).
+  for (const f of plan.furniture ?? []) {
+    for (const p of worldPieces(f)) {
+      furniture.push({
+        cx: p.cx,
+        cy: p.cy,
+        cz: p.y0 + p.sy / 2,
+        sx: p.sx,
+        sz: p.sz,
+        sy: p.sy,
+        color: p.color,
+        roomId: f.room_id,
+        kind: f.kind,
+        shape: p.shape,
+      });
     }
   }
 

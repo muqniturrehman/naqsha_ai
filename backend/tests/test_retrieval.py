@@ -20,17 +20,18 @@ def _names(matches) -> list[str]:
 
 
 class TestFindSimilar:
-    def test_south_3bed_sehan_prefers_sehan_plans(self):
+    def test_south_sehan_prefers_sehan_plans(self):
         brief = _brief(
-            raw_text="5 marla, south-facing, 3 bedrooms, want an open sehan.",
-            bedrooms=3, bathrooms=2,
-            needs_drawing_room=True, needs_tv_lounge=False,
+            raw_text="5 marla, south-facing, 2 bedrooms, want an open sehan.",
+            bedrooms=2, bathrooms=2,
+            needs_drawing_room=True, needs_tv_lounge=True,
             needs_car_porch=True, needs_servant_quarter=False,
+            needs_sehan=True,
         )
         top = find_similar(brief, _plot(Facing.S), k=3, library=LIBRARY)
         names = _names(top)
         # Best match must be south-facing and have a sehan.  lib_02 is that.
-        assert names[0] == "lib_02_s_3bed_sehan.json"
+        assert names[0] == "lib_02_s_2bed_sehan.json"
 
     def test_east_2bed_compact(self):
         brief = _brief(
@@ -40,17 +41,17 @@ class TestFindSimilar:
             needs_car_porch=True, needs_servant_quarter=False,
         )
         top = find_similar(brief, _plot(Facing.E), k=3, library=LIBRARY)
-        assert top[0].path.name == "lib_09_e_2bed_rear_kitchen.json"
+        assert top[0].path.name == "lib_07_e_2bed_guest_bath.json"
 
-    def test_servant_request_pulls_servant_plan_to_top(self):
+    def test_three_bed_request_pulls_three_bed_plan_to_top(self):
         brief = _brief(
-            raw_text="5 marla, south, 3 bed, need servant quarter.",
+            raw_text="5 marla, south, 3 bed.",
             bedrooms=3, bathrooms=2,
-            needs_drawing_room=True, needs_tv_lounge=True,
-            needs_car_porch=True, needs_servant_quarter=True,
+            needs_drawing_room=False, needs_tv_lounge=True,
+            needs_car_porch=True, needs_servant_quarter=False,
         )
         top = find_similar(brief, _plot(Facing.S), k=3, library=LIBRARY)
-        assert top[0].path.name == "lib_13_s_3bed_servant.json"
+        assert top[0].path.name == "lib_13_s_3bed_guest_room.json"
 
     def test_returns_requested_k(self):
         brief = _brief()
@@ -71,4 +72,4 @@ class TestFindSimilar:
             needs_car_porch=True, needs_servant_quarter=False,
         )
         top = find_similar(brief, _plot(Facing.N), k=3, library=LIBRARY)
-        assert top[0].path.name == "lib_06_n_2bed_rear_kitchen.json"
+        assert top[0].path.name == "lib_04_n_2bed_east_kitchen.json"

@@ -9,6 +9,8 @@
 // write-path for user edits — every drag/resize/add/delete/rename ends in
 // one `commit(plan)` call, which pushes a history snapshot and marks dirty.
 import { create } from 'zustand';
+import { ensureFurnished } from '@/lib/furniture';
+import { registerWalls } from '@/lib/wallSig';
 import type {
   Brief,
   ComplianceReport,
@@ -22,7 +24,7 @@ import type { Plan } from '@/types/plan';
 
 // ---------- Editor types ----------
 
-export type SelectionKind = 'room' | 'wall' | 'opening' | 'stair';
+export type SelectionKind = 'room' | 'wall' | 'opening' | 'stair' | 'furniture';
 
 export interface Selection {
   kind: SelectionKind;
@@ -97,7 +99,7 @@ export interface Toast {
 }
 
 // Pre-demo UI state: guided flow, left-panel tabs, read-only share view.
-export type Screen = 'landing' | 'workspace';
+export type Screen = 'landing' | 'workspace' | 'present';
 export type LeftTab = 'brief' | 'checks' | 'cost' | 'areas' | 'ai' | 'library';
 export type CostTier = 'economy' | 'standard' | 'premium';
 
@@ -221,11 +223,11 @@ const DEFAULT_EDITOR: EditorState = {
   projectId: null,
   projectName: null,
   view: {
-    grid: true,
+    grid: false,
     dimensions: true,
     setbacks: true,
     labels: true,
-    furniture: false,
+    furniture: true,
   },
   gridFt: 0.5,
   snapEnabled: true,
@@ -318,7 +320,8 @@ export const useStore = create<AppState>((set, get) => ({
 
   setPlan: (plan, report) =>
     set((s) => ({
-      plan,
+      // Every plan that enters the editor comes furnished (visual aid only).
+      plan: plan ? registerWalls(ensureFurnished(plan)) : plan,
       report,
       highlightedAffected: null,
       editor: { ...s.editor, selection: null, past: [], future: [], dirty: false },
