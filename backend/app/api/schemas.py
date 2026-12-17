@@ -36,6 +36,8 @@ class CheckPlanRequest(BaseModel):
 
 class CheckPlanResponse(BaseModel):
     report: ComplianceReport
+    # Deterministic 0-100 score (same scorer as the design loop).
+    score: dict[str, float] | None = None
 
 
 # ---------- /plans/regenerate-walls ----------

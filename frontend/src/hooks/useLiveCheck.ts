@@ -25,8 +25,9 @@ export function useLiveCheck() {
   const inFlight = useRef<AbortController | null>(null);
   const timer = useRef<number | null>(null);
 
+  const readOnly = useStore((s) => s.ui.readOnly);
   useEffect(() => {
-    if (!plan) return;
+    if (!plan || readOnly) return;
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(async () => {
       inFlight.current?.abort();
@@ -41,6 +42,7 @@ export function useLiveCheck() {
         if (ac.signal.aborted) return;
         commitDerived(regen.plan);
         setReport(check.report);
+        if (check.score) useStore.getState().setUi({ liveScore: check.score });
       } catch (e) {
         if (!ac.signal.aborted) setError(e instanceof Error ? e.message : String(e));
       } finally {
@@ -50,7 +52,7 @@ export function useLiveCheck() {
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
-  }, [plan, commitDerived, setReport]);
+  }, [plan, readOnly, commitDerived, setReport]);
 
   return { running, error };
 }

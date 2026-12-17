@@ -56,6 +56,8 @@ export function PlanCanvas() {
   const affected = useStore((s) => s.highlightedAffected);
   const report = useStore((s) => s.report);
   const pending = useStore((s) => s.nl.pending);
+  const readOnly = useStore((s) => s.ui.readOnly);
+  const hasHighlight = (affected?.room_ids?.length ?? 0) > 0;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState({ w: 800, h: 600 });
@@ -108,7 +110,7 @@ export function PlanCanvas() {
   // Drop a new room from the palette.
   function onDrop(e: React.DragEvent<HTMLDivElement>) {
     e.preventDefault();
-    if (!plan) return;
+    if (!plan || readOnly) return;
     const type = e.dataTransfer.getData('application/x-room-type') as RoomType;
     if (!type) return;
     const bounds = containerRef.current?.getBoundingClientRect();
@@ -211,7 +213,7 @@ export function PlanCanvas() {
     >
       {!plan && (
         <div className="absolute inset-0 flex items-center justify-center text-sm text-ink-muted">
-          Describe your house on the left, pick a library plan, or drag a room from the palette.
+          No plan yet — write a brief, pick a library plan, or drag a room from the palette.
         </div>
       )}
       {plan && (
@@ -266,16 +268,18 @@ export function PlanCanvas() {
                       : failKind === 'advice'
                         ? '#d97706'
                         : col.border;
-                const strokeW = isSelected || failKind ? 2.5 : 1;
+                const strokeW = isHighlighted ? 4 : isSelected || failKind ? 2.5 : 1;
+                const dimmed = hasHighlight && !isHighlighted;
                 return (
                   <Group
                     key={r.id}
-                    draggable
+                    draggable={!readOnly}
+                    opacity={dimmed ? 0.35 : 1}
                     x={rect.x * scale}
                     y={rect.y * scale}
                     onMouseDown={(e) => {
                       e.cancelBubble = true;
-                      select({ kind: 'room', id: r.id });
+                      if (!readOnly) select({ kind: 'room', id: r.id });
                     }}
                     onDragStart={() => startRoomDrag(r.id)}
                     dragBoundFunc={(pos) => {
@@ -292,10 +296,13 @@ export function PlanCanvas() {
                       width={rect.w * scale}
                       height={rect.h * scale}
                       fill={col.fill}
-                      stroke={outline}
+                      stroke={isHighlighted ? '#e11d48' : outline}
                       strokeWidth={strokeW}
                       opacity={0.9}
                       cornerRadius={2}
+                      shadowColor={isHighlighted ? '#e11d48' : undefined}
+                      shadowBlur={isHighlighted ? 18 : 0}
+                      shadowOpacity={isHighlighted ? 0.55 : 0}
                     />
                     {view.labels && rect.w * scale > 40 && rect.h * scale > 24 && (
                       <>
@@ -325,6 +332,7 @@ export function PlanCanvas() {
 
                     {/* Edge handles, shown only when the room is selected */}
                     {isSelected &&
+                      !readOnly &&
                       (['left', 'right', 'top', 'bottom'] as const).map((edge) => (
                         <EdgeHandle
                           key={edge}

@@ -15,6 +15,12 @@ import type {
   SuggestFixesResponse,
 } from '@/types/api';
 import type { Plan } from '@/types/plan';
+import type {
+  EstimateResponse,
+  ShareCreated,
+  SharedPlan,
+  Variant,
+} from '@/types/extra';
 
 const BASE = '/api';
 
@@ -72,7 +78,7 @@ export const api = {
     }),
 
   checkPlan: (plan: Plan) =>
-    call<{ report: ComplianceReport }>('/plans/check', {
+    call<{ report: ComplianceReport; score?: Record<string, number> | null }>('/plans/check', {
       method: 'POST',
       body: JSON.stringify({ plan }),
     }),
@@ -118,6 +124,36 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ plan, finding }),
     }),
+
+  // ----- pre-demo endpoints -----
+  estimate: (plan: Plan, tier: string, ratePerSqft: number | null) =>
+    call<EstimateResponse>('/plans/estimate', {
+      method: 'POST',
+      body: JSON.stringify({ plan, tier, rate_per_sqft: ratePerSqft }),
+    }),
+
+  variants: (brief: Brief, plot: Plot, basePlan: Plan | null) =>
+    call<{ variants: Variant[] }>('/plans/variants', {
+      method: 'POST',
+      body: JSON.stringify({ brief, plot, base_plan: basePlan }),
+    }),
+
+  createProject: (name: string, plan: Plan, briefText?: string) =>
+    call<{ id: number; name: string; latest_version: number }>('/projects', {
+      method: 'POST',
+      body: JSON.stringify({ name, plan, brief_text: briefText || null }),
+    }),
+
+  updateProject: (id: number, body: { name?: string; plan?: Plan }) =>
+    call<{ id: number; name: string; latest_version: number }>(`/projects/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
+
+  share: (projectId: number) =>
+    call<ShareCreated>(`/projects/${projectId}/share`, { method: 'POST' }),
+
+  getShare: (token: string) => call<SharedPlan>(`/share/${encodeURIComponent(token)}`),
 };
 
 export const apiBase = BASE;

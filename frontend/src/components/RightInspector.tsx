@@ -1,13 +1,11 @@
-import { useLiveCheck } from '@/hooks/useLiveCheck';
 import { Inspector } from './editor/Inspector';
 import { ViewMenu } from './editor/ViewMenu';
 import { RoomPalette } from './editor/RoomPalette';
 
-export function RightInspector() {
-  const live = useLiveCheck();
+export function RightInspector({ live }: { live: { running: boolean; error: string | null } }) {
 
   return (
-    <aside className="flex h-full w-[300px] shrink-0 flex-col gap-3 overflow-auto border-l border-line bg-surface-panel p-3">
+    <aside className="flex h-full w-[284px] shrink-0 flex-col gap-3 overflow-auto border-l border-line bg-white p-3">
       <section className="card p-3">
         <RoomPalette />
       </section>

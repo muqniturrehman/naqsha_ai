@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from ...ai.evaluator import score_plan
 from ...ai.llm import LLM
 from ...ai.nl_edit import (
     MAX_INSTRUCTION_CHARS,
@@ -57,7 +58,8 @@ router = APIRouter(prefix="/plans", tags=["plans"])
              summary="Run the rule engine against a plan (fast, synchronous)")
 def check(req: CheckPlanRequest) -> CheckPlanResponse:
     report = check_plan(req.plan)
-    return CheckPlanResponse(report=report)
+    return CheckPlanResponse(report=report,
+                             score=score_plan(req.plan, report).as_dict())
 
 
 @router.post("/regenerate-walls", response_model=RegenerateWallsResponse,
