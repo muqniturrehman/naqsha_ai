@@ -96,7 +96,26 @@ export interface Toast {
   message: string;
 }
 
+// Pre-demo UI state: guided flow, left-panel tabs, read-only share view.
+export type Screen = 'landing' | 'workspace';
+export type LeftTab = 'brief' | 'checks' | 'cost' | 'areas' | 'ai' | 'library';
+export type CostTier = 'economy' | 'standard' | 'premium';
+
+export interface UiState {
+  screen: Screen;
+  leftTab: LeftTab;
+  leftCollapsed: boolean;
+  readOnly: boolean;
+  shareToken: string | null;
+  variantsOpen: boolean;
+  costTier: CostTier;
+  customRate: number | null;     // PKR / sq ft override, null = tier default
+  liveScore: Record<string, number> | null;
+}
+
 export interface AppState {
+  ui: UiState;
+  setUi: (patch: Partial<UiState>) => void;
   projectName: string;
   briefText: string;
   brief: Brief;
@@ -213,7 +232,21 @@ const DEFAULT_EDITOR: EditorState = {
   canvasView: '2d',
 };
 
+export const DEFAULT_UI: UiState = {
+  screen: 'landing',
+  leftTab: 'checks',
+  leftCollapsed: false,
+  readOnly: false,
+  shareToken: null,
+  variantsOpen: false,
+  costTier: 'standard',
+  customRate: null,
+  liveScore: null,
+};
+
 export const useStore = create<AppState>((set, get) => ({
+  ui: { ...DEFAULT_UI },
+  setUi: (patch) => set((s) => ({ ui: { ...s.ui, ...patch } })),
   projectName: 'Untitled 5-marla',
   briefText: '',
   brief: { ...DEFAULT_BRIEF },

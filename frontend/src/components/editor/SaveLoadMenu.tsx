@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ApiCallError } from '@/api/client';
+import { FolderOpen, Save } from 'lucide-react';
 import { useStore } from '@/state/store';
 
 interface ProjectRow {
@@ -70,7 +71,8 @@ export function SaveLoadMenu() {
     try {
       let row;
       if (projectId == null) {
-        const name = window.prompt('Project name?', projectName ?? 'Untitled 5-marla') || 'Untitled';
+        // Use the name from the top bar instead of a blocking prompt().
+        const name = useStore.getState().projectName || projectName || 'Untitled 5-marla';
         row = await createProject(name, plan);
       } else {
         row = await updateProject(projectId, { plan });
@@ -89,7 +91,16 @@ export function SaveLoadMenu() {
     setErr(null);
     try {
       const full = await fetchProject(row.id);
-      setPlan((full.plan as import('@/types/plan').Plan) ?? null, null);
+      const loaded = (full.plan as import('@/types/plan').Plan) ?? null;
+      if (loaded) {
+        useStore.getState().setPlot({
+          width_ft: loaded.plot.width_ft,
+          depth_ft: loaded.plot.depth_ft,
+          facing: loaded.plot.facing as import('@/types/api').Facing,
+        });
+      }
+      setPlan(loaded, null);
+      useStore.getState().setProjectName(row.name);
       bindProject(row.id, row.name);
       setOpen(false);
     } catch (e) {
@@ -101,12 +112,16 @@ export function SaveLoadMenu() {
 
   return (
     <div className="relative flex items-center gap-2">
-      <button className="btn" disabled={!plan || busy} onClick={onSave}>
-        {projectId == null ? 'Save as…' : 'Save'}
-        {dirty && <span className="ml-1 text-warn">•</span>}
-      </button>
-      <button className="btn" onClick={() => setOpen((v) => !v)}>
-        Open…
+      {plan && (
+        <button className="btn !px-2.5" disabled={busy} onClick={onSave} title={projectId == null ? 'Save as a new project' : 'Save a new version'}>
+          <Save className="h-4 w-4" />
+          Save
+          {dirty && <span className="text-warn">•</span>}
+        </button>
+      )}
+      <button className="btn !px-2.5" onClick={() => setOpen((v) => !v)} title="Open a saved project">
+        <FolderOpen className="h-4 w-4" />
+        Open
       </button>
       {open && (
         <div className="absolute right-0 top-full z-20 mt-1 w-72 rounded-md border border-line bg-surface p-2 text-xs shadow-lg">

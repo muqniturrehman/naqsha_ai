@@ -9,17 +9,13 @@ notes the rationale in a comment.
 from __future__ import annotations
 
 import json
-import pathlib
-import tempfile
 import time
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.ai.brief import parse_brief
-from app.ai.evaluator import ScoreBreakdown
 from app.ai.llm import MockLLM
-from app.ai.loop import run_loop
 from app.ai.mock_responders import library_responder
 from app.api import db as db_module
 from app.api.deps import reset_llm_factory, set_llm_factory

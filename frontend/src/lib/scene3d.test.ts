@@ -82,3 +82,35 @@ describe('buildScene', () => {
     expect(scene.furniture.some((f) => f.kind === 'bed')).toBe(true);
   });
 });
+
+describe('furniture placement (pre-demo)', () => {
+  it('keeps every furniture block inside its room', async () => {
+    const { buildScene } = await import('./scene3d');
+    const mk = (id: string, type: string, x0: number, y0: number, x1: number, y1: number) => ({
+      id, name: id, type, floor: 0, attached_to: null,
+      polygon: { outer: [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }], holes: [] },
+    });
+    const plan = {
+      meta: { plan_id: 'p', version: 1, created_by: 'user', created_at: '', note: '' },
+      plot: { width_ft: 25, depth_ft: 45, facing: 'S', road_sides: ['front'], authority: 'LDA' },
+      floors: [{ index: 0, height_ft: 10, rooms: [
+        mk('a', 'master_bedroom', 0, 0, 13, 12), mk('b', 'bedroom', 13, 0, 25, 9),
+        mk('c', 'car_porch', 0, 12, 10, 27), mk('d', 'dining', 10, 12, 25, 22),
+        mk('e', 'bathroom', 10, 22, 17, 29), mk('f', 'open_courtyard', 17, 22, 25, 32),
+      ], stairs: [] }],
+      walls: [], openings: [], furniture: [],
+    } as unknown as Parameters<typeof buildScene>[0];
+    const scene = buildScene(plan);
+    const rooms = Object.fromEntries(scene.slabs.map((s) => [s.roomId, s]));
+    expect(scene.furniture.length).toBeGreaterThan(10);
+    for (const f of scene.furniture) {
+      const r = rooms[f.roomId]!;
+      expect(f.cx - f.sx / 2).toBeGreaterThanOrEqual(r.cx - r.sx / 2);
+      expect(f.cx + f.sx / 2).toBeLessThanOrEqual(r.cx + r.sx / 2);
+      expect(f.cy - f.sz / 2).toBeGreaterThanOrEqual(r.cy - r.sz / 2);
+      expect(f.cy + f.sz / 2).toBeLessThanOrEqual(r.cy + r.sz / 2);
+    }
+    expect(scene.furniture.some((f) => f.kind === 'car')).toBe(true);
+    expect(scene.furniture.some((f) => f.kind === 'charpai')).toBe(true);
+  });
+});

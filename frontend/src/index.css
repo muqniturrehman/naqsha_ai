@@ -10,8 +10,9 @@
     margin: 0;
   }
   body {
-    background: #f9fafb;
-    color: #1f2937;
+    background: #faf9f6;
+    color: #18211f;
+    font-feature-settings: 'cv11', 'ss01';
   }
 }
 
@@ -21,16 +22,17 @@
       text-xs text-ink-soft hover:bg-surface-hover cursor-pointer select-none;
   }
   .card {
-    @apply rounded-lg border border-line bg-surface;
+    @apply rounded-xl border border-line bg-surface;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-1 rounded-md border border-line bg-surface
-      px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-hover disabled:opacity-50
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface
+      px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-surface-hover disabled:opacity-40
       disabled:cursor-not-allowed;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1 rounded-md bg-brand px-3 py-1.5
-      text-sm font-medium text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5
+      text-sm font-medium text-white shadow-sm shadow-brand/20 transition hover:bg-[#0d6961]
+      disabled:opacity-40 disabled:cursor-not-allowed;
   }
   .label {
     @apply text-xs font-medium uppercase tracking-wide text-ink-muted;
@@ -52,3 +54,46 @@
     transparent 2px 6px
   );
 }
+
+/* ---- Pre-demo visual layer ---- */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(153, 246, 228, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(153, 246, 228, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(153, 246, 228, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(153, 246, 228, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 80%);
+}
+
+@keyframes mini-room-in {
+  from { opacity: 0; transform: translateY(0.6px); }
+  to { opacity: 1; transform: none; }
+}
+.mini-room-in { animation: mini-room-in 500ms ease-out both; }
+
+@keyframes stroke-draw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+.mini-stroke-draw { stroke-dasharray: 120; animation: stroke-draw 1.6s ease-out both; }
+
+@keyframes sketch-line {
+  from { stroke-dasharray: 50; stroke-dashoffset: 50; opacity: 0.2; }
+  to { stroke-dasharray: 50; stroke-dashoffset: 0; opacity: 1; }
+}
+.sketch-line { animation: sketch-line 700ms ease-out both; }
+
+@keyframes scan { 0% { transform: translateY(0); } 50% { transform: translateY(42.8px); } 100% { transform: translateY(0); } }
+.scan-bar { animation: scan 2.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-room-in, .mini-stroke-draw, .sketch-line, .scan-bar { animation: none; }
+}
+
+/* 3D floor legend swatches (mirror lib/floorTextures.ts) */
+.floor-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12); }
+.floor-wood { background: repeating-linear-gradient(90deg, #c98d5a 0 5px, #b07444 5px 6px); }
+.floor-marble { background: linear-gradient(135deg, #f3f1ec 40%, #cfcac0 50%, #f3f1ec 60%); }
+.floor-ceramic { background: #d2e3ea; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 6px 6px; }
+.floor-kitchen { background: repeating-conic-gradient(#e2d6be 0 25%, #cebea5 0 50%) 0 0 / 8px 8px; }
+.floor-concrete { background: #b9b6b0; }
+.floor-grass { background: #5c9a3c; }
+.floor-brick { background: repeating-linear-gradient(0deg, #b46040 0 4px, #d9cfc0 4px 5px); }

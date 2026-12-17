@@ -25,8 +25,13 @@ export function useLiveCheck() {
   const inFlight = useRef<AbortController | null>(null);
   const timer = useRef<number | null>(null);
 
+  const readOnly = useStore((s) => s.ui.readOnly);
   useEffect(() => {
-    if (!plan) return;
+    if (!plan || readOnly) return;
+    // The write-back below replaces `plan` with derived walls/openings; that
+    // must not trigger another check, or we loop every DEBOUNCE_MS forever
+    // (which also rebuilt the 3D scene twice a second).
+    if (plan === lastDerived.plan) return;
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(async () => {
       inFlight.current?.abort();
@@ -41,6 +46,7 @@ export function useLiveCheck() {
         if (ac.signal.aborted) return;
         commitDerived(regen.plan);
         setReport(check.report);
+        if (check.score) useStore.getState().setUi({ liveScore: check.score });
       } catch (e) {
         if (!ac.signal.aborted) setError(e instanceof Error ? e.message : String(e));
       } finally {
@@ -50,19 +56,22 @@ export function useLiveCheck() {
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
-  }, [plan, commitDerived, setReport]);
+  }, [plan, readOnly, commitDerived, setReport]);
 
   return { running, error };
 }
 
+// Module-level: the last plan object produced by the derived write-back.
+const lastDerived: { plan: Plan | null } = { plan: null };
+
 /** Write walls + openings back to the plan WITHOUT pushing a history entry. */
 function useLiveCheckWriteBack() {
   const writeBack = useRef((plan: Plan) => {
-    useStore.setState((s) => ({
-      plan: s.plan
-        ? { ...s.plan, walls: plan.walls, openings: plan.openings }
-        : plan,
-    }));
+    useStore.setState((s) => {
+      const next = s.plan ? { ...s.plan, walls: plan.walls, openings: plan.openings } : plan;
+      lastDerived.plan = next;
+      return { plan: next };
+    });
   });
   return writeBack.current;
 }

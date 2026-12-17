@@ -48,14 +48,30 @@ def _keywords(text: str) -> list[str]:
     return kws[:5]
 
 
+# The three one-click cards on the landing page (frontend/src/lib/demoBriefs.ts).
+# Keep the text identical: each entry also stores the whole text as a match
+# key, so a card click always beats the looser eval-brief entries.
+LANDING_CARDS = [
+    ("card_family", "S",
+     "5 marla, south-facing, 3 bedrooms with attached bath for the master, "
+     "drawing room near the gate, TV lounge and a car porch."),
+    ("card_sehan", "N",
+     "5 marla, north-facing, 3 bedrooms, sehan in the middle, drawing room, "
+     "car porch and a store."),
+    ("card_compact", "E",
+     "5 marla, east-facing, 2 bedrooms, drawing room, TV lounge, open kitchen, car porch."),
+]
+
+
 def main() -> None:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     briefs = sorted(BRIEFS_DIR.glob("brief_*.json"))[:5]
     if not briefs:
         print("no briefs found")
         return
-    for p in briefs:
-        data = json.loads(p.read_text(encoding="utf-8"))
+    jobs = [(p.name, json.loads(p.read_text(encoding="utf-8")), False) for p in briefs]
+    jobs += [(f"{cid}.json", {"facing": f, "text": t}, True) for cid, f, t in LANDING_CARDS]
+    for name, data, is_card in jobs:
         facing = Facing(data.get("facing", "S"))
         text = data["text"]
 
@@ -69,16 +85,19 @@ def main() -> None:
         designer_llm = MockLLM(responder=library_responder(parsed.brief, plot))
         result = run_loop(parsed.brief, plot, designer_llm,
                           max_rounds=3, score_threshold=70.0)
+        keys = _keywords(text)
+        if is_card:
+            keys = [text.lower().strip()] + keys
         entry = {
-            "brief_text_contains": _keywords(text),
+            "brief_text_contains": keys,
             "facing": facing.value,
             "plan": json.loads(result.plan.model_dump_json()) if result.plan else None,
             "report": json.loads(result.report.model_dump_json()) if result.report else None,
         }
         if not entry["plan"]:
-            print(f"skip {p.name}: no plan")
+            print(f"skip {name}: no plan")
             continue
-        out_path = CACHE_DIR / p.name
+        out_path = CACHE_DIR / name
         out_path.write_text(
             json.dumps(entry, ensure_ascii=False, indent=2),
             encoding="utf-8",

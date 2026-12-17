@@ -55,11 +55,13 @@ LAYOUT_C = [  # 2-bed compact, kitchen at rear
     ("Lobby",          "lobby",          0, 12,  8, 22),
     ("TV Lounge",      "tv_lounge",      8, 12, 25, 22),
     ("Common Bath",    "bathroom",       0, 22,  8, 28),
-    ("Store",          "store",          8, 22, 17, 28),
-    ("Dining",         "dining",        17, 22, 25, 28),
+    # Kitchen moved off the rear row (it was boxed in by bedrooms and only
+    # reachable through one) to the east wall next to the TV lounge.
+    ("Dining",         "dining",         8, 22, 17, 28),
+    ("Kitchen",        "kitchen",       17, 22, 25, 28),
     ("Bedroom",        "bedroom",        0, 28, 12, 38),
     ("Master Bedroom", "master_bedroom",12, 28, 25, 40),
-    ("Kitchen",        "kitchen",        0, 38, 12, 45),
+    ("Store",          "store",          0, 38, 12, 45),
     ("Master Bath",    "attached_bath", 12, 40, 25, 45, "Master Bedroom"),
 ]
 

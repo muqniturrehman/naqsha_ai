@@ -6,18 +6,32 @@ import { useMemo, useState } from 'react';
 import { ApiCallError, api } from '@/api/client';
 import { useStore } from '@/state/store';
 import type { Finding, FixSuggestion } from '@/types/api';
+import { AlertTriangle, CheckCircle2, CircleSlash, Crosshair, XCircle } from 'lucide-react';
 
-function statusIcon(f: Finding) {
-  if (f.status === 'pass') return <span className="text-pass">●</span>;
-  if (f.status === 'not_applicable') return <span className="text-ink-muted">○</span>;
-  return <span className={f.kind === 'bylaw' ? 'text-fail' : 'text-warn'}>●</span>;
+export type Grade = 'pass' | 'warn' | 'fail' | 'na';
+
+/** fail = verified rule at error severity; warn = provisional or minor. */
+export function grade(f: Finding): Grade {
+  if (f.status === 'pass') return 'pass';
+  if (f.status !== 'fail') return 'na';
+  return f.severity === 'error' && !f.provisional ? 'fail' : 'warn';
 }
 
-function Row({ f }: { f: Finding }) {
+function statusIcon(f: Finding) {
+  const g = grade(f);
+  if (g === 'pass') return <CheckCircle2 className="mt-px h-4 w-4 shrink-0 text-pass" />;
+  if (g === 'na') return <CircleSlash className="mt-px h-4 w-4 shrink-0 text-ink-muted" />;
+  if (g === 'warn') return <AlertTriangle className="mt-px h-4 w-4 shrink-0 text-warn" />;
+  return <XCircle className="mt-px h-4 w-4 shrink-0 text-fail" />;
+}
+
+export function Row({ f }: { f: Finding }) {
   const plan = useStore((s) => s.plan);
   const highlight = useStore((s) => s.highlight);
   const affected = useStore((s) => s.highlightedAffected);
   const nlSetPending = useStore((s) => s.nlSetPending);
+  const readOnly = useStore((s) => s.ui.readOnly);
+  const nAffected = f.affected?.room_ids?.length ?? 0;
   const isActive =
     affected && Object.keys(f.affected).length > 0 && affected === f.affected;
 
@@ -71,7 +85,7 @@ function Row({ f }: { f: Finding }) {
     });
   }
 
-  const canAct = f.status === 'fail';
+  const canAct = f.status === 'fail' && !readOnly;
 
   return (
     <li
@@ -91,8 +105,19 @@ function Row({ f }: { f: Finding }) {
       >
         {statusIcon(f)}
         <div className="flex-1">
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1">
             <span className="font-medium text-ink">{f.rule_title}</span>
+            {nAffected > 0 && f.status === 'fail' && (
+              <span
+                className={`inline-flex items-center gap-0.5 rounded px-1 text-[10px] ${
+                  isActive ? 'bg-brand text-white' : 'bg-surface-hover text-ink-soft'
+                }`}
+                title="Click to highlight on the plan"
+              >
+                <Crosshair className="h-2.5 w-2.5" />
+                {nAffected} room{nAffected === 1 ? '' : 's'}
+              </span>
+            )}
             {f.provisional && (
               <span className="rounded bg-provisional/15 px-1 text-[10px] font-medium text-provisional">
                 Provisional
@@ -120,7 +145,7 @@ function Row({ f }: { f: Finding }) {
               {explainBusy ? 'Explaining…' : 'Explain'}
             </button>
             <select
-              className="input !h-auto !py-0.5 !text-[11px]"
+              className="input !h-auto !w-auto !py-0.5 !text-[11px]"
               value={lang}
               onChange={(e) => setLang(e.target.value as typeof lang)}
               title="Explanation language"

@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .db import init_engine
 from .errors import install_handlers
-from .routers import briefs, health, library, plans, projects
+from .routers import briefs, health, library, plans, projects, share
 
 logger = logging.getLogger(__name__)
 
@@ -82,6 +82,7 @@ def create_app() -> FastAPI:
     app.include_router(plans.jobs_router)
     app.include_router(library.router)
     app.include_router(projects.router)
+    app.include_router(share.router)
 
     return app
 

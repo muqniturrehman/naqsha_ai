@@ -7,7 +7,7 @@ touching the domain model.
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -36,6 +36,8 @@ class CheckPlanRequest(BaseModel):
 
 class CheckPlanResponse(BaseModel):
     report: ComplianceReport
+    # Deterministic 0-100 score (same scorer as the design loop).
+    score: dict[str, float] | None = None
 
 
 # ---------- /plans/regenerate-walls ----------
@@ -170,6 +172,8 @@ class ExportPdfRequest(BaseModel):
     # Optional 3D snapshot captured by the frontend; data URL prefix
     # ("data:image/png;base64,") is stripped by the handler.
     snapshot_png_b64: str | None = Field(default=None, max_length=8_000_000)
+    cost_tier: Literal["economy", "standard", "premium"] = "standard"
+    rate_per_sqft: float | None = Field(default=None, gt=0, le=100_000)
 
 
 # ---------- /library ----------

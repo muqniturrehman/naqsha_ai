@@ -612,3 +612,105 @@ revisited intentionally.
   sides, LLM timeout → 502 envelope, rapid-fire `/plans/check` (no
   shared state bleed), empty-rooms plans, and the 300 ms
   `/plans/check` perf budget.
+
+## Pre-demo upgrade (2026-12-17) — investor demo build
+
+Built in priority order so the top items would be finished even if time
+ran out. Every item was verified by building the frontend and
+screenshotting it in a headless browser in demo mode (no API key).
+
+1. **Circulation bug (30/30 eval briefs failed
+   `advice.circulation_reachable_from_entrance`).** The check was right;
+   the *door placer* was wrong. `geometry/openings.py` skipped the inner
+   door of whichever room held the entrance door (so the drawing room was
+   sealed off), only ever put doors from a room *to a passage*, never
+   linked passages to each other or rooms to the sehan, and could give an
+   attached bath a door to the lobby. New logic: attached baths open to
+   their bedroom; every room opens to a hub (lobby / lounge / dining /
+   sehan); then a connectivity-repair pass adds the cheapest legal door
+   (hubs first, bedrooms last, never through baths/stores, never a pair
+   banned by the `rooms_not_door_adjacent` YAML rules — a unit test keeps
+   that list in sync with the YAML) until every room is reachable. The
+   2-bed rear-kitchen template boxed the kitchen in behind bedrooms; it now
+   sits on the east wall beside the TV lounge. Result: 30/30 → **0/30**;
+   kitchen-next-to-bath warnings 6/30 → 0/30 as a side effect. Demo cache
+   rebuilt. Known residue: in template B, Bedroom 2 is reached through
+   Bedroom 1 (allowed by the check, flagged here for the team).
+
+2. **Guided flow + new UI.** Landing hero (big prompt box, three one-click
+   demo cards), animated "AI is designing" view (stages advance on a timer
+   *and* on real SSE events; held for ≥3.2 s so a cached answer still shows
+   the pipeline), stepper Brief → Generate → Edit & Export, lucide icons,
+   collapsible left panel with an icon rail. Still **one interface, no
+   modes** — the left rail is panels, not a mode switch. Fonts are
+   self-hosted (`@fontsource`) so the demo works offline.
+
+3. **Compliance scorecard.** Score dial (deterministic `score_plan`, now
+   also returned by `/plans/check` so it updates live while editing),
+   Legal vs Advice split, pass / warn / fail counts (fail = verified rule at
+   error level; warn = provisional or minor). Clicking a finding dims the
+   plan and makes the affected rooms glow, in 2D and 3D.
+
+4. **PKR cost + area schedule.** `app/estimate/` + `POST /plans/estimate`.
+   Rates live in `backend/app/estimate/rates_lahore.yaml` with the sources
+   they came from and an "indicative, not a BOQ" disclaimer; UI tiers
+   Economy / Standard / Premium plus an editable rate per sq ft. Area
+   schedule shows ft-in, sq ft, % of plot, coverage and FAR; the limits are
+   **read from the YAML rules** and marked Provisional when unverified — no
+   bylaw numbers are typed anywhere in this code. Two area bases are kept
+   deliberately distinct: *covered area* (rule-engine basis, excludes car
+   porch) and *built-up area* (costing basis, includes the roofed porch).
+
+5. **Three variants.** `POST /plans/variants`: A = the design-loop plan,
+   B/C = nearest *geometrically distinct* library layouts adapted to the
+   plot (a relabelled room is not a new layout), mirrored base as fallback.
+   Same deterministic pipeline for all, so it works offline. Compared side
+   by side (score, covered area, coverage, cost, issues); ★ marks the best
+   value only where "better" is unambiguous (coverage gets no star).
+
+6. **3D.** Furniture sets per room type (beds with headboards and pillows,
+   wardrobes, sofas + rug, dining set, kitchen counters + fridge, WC /
+   basin, car, charpai and planters in the sehan, trees on the lawn), all
+   clipped to their room. Procedural floor materials by room type (wood,
+   marble, ceramic, porcelain, concrete, brick paving, grass) drawn on a
+   canvas — no image downloads. "Fly around" cinematic orbit; road and
+   boundary wall for context. Removed drei `<Environment preset>` because
+   it fetched an HDR from a CDN (offline demo would lose lighting).
+
+7. **Multi-page PDF.** Cover (KPI tiles + plan thumbnail + big stamp), 2D
+   plan, area schedule, cost & materials, compliance, optional 3D snapshot.
+   Every page carries the "Pre-design aid — not an approved drawing" stamp.
+
+8. **Read-only share links.** New `share_links` table (token pinned to one
+   plan *version*, so later edits don't change what the investor sees).
+   `POST /projects/{id}/share`, `GET /share/{token}`; frontend opens
+   `/?share=TOKEN` with editing tools hidden and the live re-check off.
+
+### Bugs found while verifying (pre-existing)
+
+- **Demo cache never matched on text**: the frontend never sent
+  `brief.raw_text`, so the cache matched on facing alone (a south-facing
+  prayer-room brief got the plain 3-bed plan). Fixed in the new generate
+  flow. Landing cards have their own `card_*.json` cache entries keyed on
+  their full text.
+- **PDF export 500** for any project name with a non-Latin-1 character
+  (an em dash, or any Urdu name) — `Content-Disposition` is latin-1. Now
+  sends an ASCII fallback plus RFC 5987 `filename*=UTF-8''…`. (Urdu text
+  inside the PDF still renders with the default font; see limitations.)
+- **Live re-check looped forever**: the derived walls/openings write-back
+  counted as a plan change, so `/plans/check` fired every 400 ms and the 3D
+  scene rebuilt twice a second. Now skipped for the derived write-back.
+- Save no longer uses a blocking `window.prompt`; it uses the project name
+  from the top bar.
+
+### Known limitations (honest list for Q&A)
+
+- Cost and material quantities are indicative thumb rules; published
+  per-sq-ft quantity rules differ 3–4× between sources.
+- Variants B/C come from the 15-plan library, so there are only five
+  distinct layouts to choose from.
+- All LDA numeric limits (setbacks, coverage, FAR, height) are still
+  Provisional; the library plans fail the provisional front/rear setbacks.
+- PDF uses matplotlib's default font, which has no Urdu glyphs.
+- Share links work wherever the server is reachable (same machine / LAN
+  for a laptop demo).

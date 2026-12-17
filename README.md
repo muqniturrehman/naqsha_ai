@@ -8,10 +8,33 @@ Final-year project, 4-person BS Data Science team, PUCIT · University of the Pu
 
 ## Screenshots
 
-_Placeholders — update after the demo._
+| Landing (step 1: Brief) | AI is designing (step 2) | Editor + scorecard (step 3) |
+| --- | --- | --- |
+| ![Landing](docs/screenshots/landing.png) | ![Designing](docs/screenshots/designing.png) | ![Editor](docs/screenshots/editor-2d.png) |
 
-| 2D editor | 3D view | Compliance report | PDF export |
-| --- | --- | --- | --- |
+| Finding → room highlight | 3D (cutaway, furniture, floor materials) | 3 variants side by side |
+| --- | --- | --- |
+| ![Compliance](docs/screenshots/compliance.png) | ![3D](docs/screenshots/view-3d.png) | ![Variants](docs/screenshots/variants.png) |
+
+| Area schedule | PKR cost & materials | Read-only share link |
+| --- | --- | --- |
+| ![Areas](docs/screenshots/areas.png) | ![Cost](docs/screenshots/cost.png) | ![Share](docs/screenshots/share-readonly.png) |
+
+Multi-page PDF (cover, plan, area schedule, cost, compliance):
+
+![PDF](docs/screenshots/pdf.png)
+
+## Demo in 60 seconds
+
+```powershell
+.\scripts\dev.ps1 -DemoMode      # no API key, no internet needed
+```
+
+Open <http://localhost:5173> and follow [`docs/demo_script.md`](docs/demo_script.md):
+click a demo card → watch the design view → scorecard → click a finding →
+Areas / Cost → Variants → 3D (Cutaway, Fly around) → Export PDF → Share.
+
+--- | --- | --- | --- |
 | `docs/screenshots/editor-2d.png` | `docs/screenshots/view-3d.png` | `docs/screenshots/compliance.png` | `docs/screenshots/pdf.png` |
 
 ---
@@ -200,11 +223,11 @@ If the key is empty or literally `changeme`, the backend falls back to a
 ## Testing
 
 ```powershell
-# Backend (232 tests)
+# Backend (262 tests)
 cd E:\naqsa-ai\backend; .\.venv\Scripts\Activate.ps1
 pytest
 
-# Frontend (33 tests)
+# Frontend (42 tests)
 cd E:\naqsa-ai\frontend
 npm run lint
 npm run test
@@ -216,6 +239,9 @@ npm run build
 - **5 marla / LDA only.** The data model supports more, but rules and library plans don't yet cover 7/10 marla, 1 kanal, DHA/CDA/KDA.
 - **Ground floor only.** The data model supports multi-floor; the AI loop and editor don't exercise it yet.
 - **Furniture is approximate**; axis-aligned blocks placed by simple anchor rules. Visual aid, not an interior design.
+- **Cost estimate is indicative.** Rates in `backend/app/estimate/rates_lahore.yaml` (sources listed there); not a BOQ.
+- **Variants** come from the 15-plan library (five distinct layouts) plus the design-loop plan.
+- **Share links** are read-only snapshots of one saved version; reachable wherever the server is.
 - **DXF export is a stub.** PDF export works end-to-end.
 - **Mobile browsers:** desktop-first UI; the editor is usable on tablets but not optimised for phones.
 - **No account / auth layer.** SQLite projects are per-server; mount a volume if you need persistence across container restarts.
