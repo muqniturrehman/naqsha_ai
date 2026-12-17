@@ -41,7 +41,7 @@ if (-not (Test-Path $venvPy)) {
   Write-Host "No venv found at backend\.venv. Creating it..." -ForegroundColor Yellow
   python -m venv (Join-Path $repo "backend\.venv")
   & $venvPy -m pip install --upgrade pip
-  & $venvPy -m pip install -e (Join-Path $repo "backend")[dev]
+  & $venvPy -m pip install -e "$(Join-Path $repo 'backend')[dev]"
 }
 
 # ---------- Frontend node_modules ----------
