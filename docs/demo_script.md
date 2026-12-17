@@ -23,6 +23,10 @@ no API key and no internet. Browser at 100 % zoom, window ≥ 1366 px wide.
      re-furnished. Ctrl+Z undoes it.
    - **Furniture** tab (right): drag a sofa or plant into a room; select a
      piece, press **R** to rotate, Delete to remove.
+   - Bottom-right of the plan: **scroll to zoom**, drag empty ground to pan,
+     **Fit** to reset. Click **Measure** (or press M) and click two points —
+     "the bedroom is 12 ft wide, measured live". **PNG** downloads the plan
+     stamped "Pre-design aid — not an approved drawing".
 6. **Areas** and **Cost** tabs (left rail): ft-in sizes, coverage, FAR;
    switch Economy → Premium.
 7. **Variants** (top bar): three different layouts side by side; "Use this

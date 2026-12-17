@@ -760,3 +760,18 @@ could not really adjust rooms, the UI did not show off. Changes:
 - The PDF plan page still uses the simpler coloured-box drawing (no
   furniture); PDF font has no Urdu glyphs.
 - Share links work wherever the server is reachable.
+
+## Plan editor tools (17 Dec 2026, night)
+
+- **Zoom and pan** on the 2D plan: mouse wheel zooms around the cursor
+  (50–600 %), dragging empty ground pans, a plain click there still clears
+  the selection. +/−/0 keys and a bottom-right toolbar (−, %, +, Fit).
+- **Measure tool** (button or M): two clicks show a dashed line and the
+  distance in ft-in; snaps to 6″ when snap is on. A transparent overlay takes
+  the clicks so measuring never moves a room. Esc ends it.
+- **PNG export** of the 2D plan at 2× resolution with a footer band carrying
+  the plot summary and "Pre-design aid — not an approved drawing" (rule 9).
+- Looked at a single-file prototype ("PlanPilot") for ideas. Borrowed the
+  zoom bar, measure tool and image export. Did **not** take its compliance
+  logic (hard-coded placeholder numbers in JS — breaks rules 1–3) or its
+  generator (slices the plot into rectangles; no porch, stair or lawn).

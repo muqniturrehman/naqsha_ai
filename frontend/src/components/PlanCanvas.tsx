@@ -97,6 +97,15 @@ export function PlanCanvas() {
   const [drag, setDrag] = useState<DragState | null>(null);
   const [furnDrag, setFurnDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [hoverRoom, setHoverRoom] = useState<string | null>(null);
+  const stageRef = useRef<Konva.Stage | null>(null);
+  // View navigation: zoom multiplies the fit scale; pan shifts the plot in px.
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const panDrag = useRef<{ sx: number; sy: number; px: number; py: number; moved: boolean } | null>(null);
+  // Measure tool: up to two points in feet, plus the live cursor point.
+  const [measuring, setMeasuring] = useState(false);
+  const [mPts, setMPts] = useState<Array<{ x: number; y: number }>>([]);
+  const [mHover, setMHover] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -124,12 +133,15 @@ export function PlanCanvas() {
   }, [report]);
 
   // Leave room above the plot for the road band and below/right for dimensions.
-  const scale = useMemo(
+  const fit = useMemo(
     () => fitScale({ width_ft: plot.width_ft + 4, depth_ft: plot.depth_ft + 6 }, { x: 0, y: 0, w: size.w, h: size.h }, PAD / 2),
     [plot, size],
   );
-  const offsetX = (size.w - plot.width_ft * scale) / 2;
-  const offsetY = (size.h - plot.depth_ft * scale) / 2 + 1.5 * scale;
+  const scale = fit * zoom;
+  const baseX = (s: number) => (size.w - plot.width_ft * s) / 2;
+  const baseY = (s: number) => (size.h - plot.depth_ft * s) / 2 + 1.5 * s;
+  const offsetX = baseX(scale) + pan.x;
+  const offsetY = baseY(scale) + pan.y;
   const toFt = (xPx: number, yPx: number) => ({ x: (xPx - offsetX) / scale, y: (yPx - offsetY) / scale });
 
   const rs = plan ? planRooms(plan) : [];
@@ -172,8 +184,113 @@ export function PlanCanvas() {
     if (newRoom) select({ kind: 'room', id: newRoom.id });
   }
 
+  /** Zoom keeping the plan point under (px, py) fixed on screen. */
+  function zoomAt(nextZoom: number, px = size.w / 2, py = size.h / 2) {
+    const z = Math.min(6, Math.max(0.5, nextZoom));
+    const ft = toFt(px, py);
+    const s2 = fit * z;
+    setZoom(z);
+    setPan({ x: px - ft.x * s2 - baseX(s2), y: py - ft.y * s2 - baseY(s2) });
+  }
+  function resetView() {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }
+
+  function onWheel(e: Konva.KonvaEventObject<WheelEvent>) {
+    e.evt.preventDefault();
+    const p = e.target.getStage()?.getPointerPosition();
+    if (!p) return;
+    zoomAt(zoom * (e.evt.deltaY < 0 ? 1.12 : 1 / 1.12), p.x, p.y);
+  }
+
+  // Empty ground: drag pans the view, a plain click clears the selection.
   function onStageMouseDown(e: Konva.KonvaEventObject<MouseEvent>) {
-    if (e.target === e.target.getStage()) select(null);
+    if (e.target !== e.target.getStage()) return;
+    panDrag.current = { sx: e.evt.clientX, sy: e.evt.clientY, px: pan.x, py: pan.y, moved: false };
+  }
+  function onStageMouseMove(e: Konva.KonvaEventObject<MouseEvent>) {
+    const d = panDrag.current;
+    if (!d) return;
+    const dx = e.evt.clientX - d.sx;
+    const dy = e.evt.clientY - d.sy;
+    if (!d.moved && Math.hypot(dx, dy) < 4) return;
+    d.moved = true;
+    e.target.getStage()!.container().style.cursor = 'grabbing';
+    setPan({ x: d.px + dx, y: d.py + dy });
+  }
+  function onStageMouseUp(e: Konva.KonvaEventObject<MouseEvent>) {
+    const d = panDrag.current;
+    panDrag.current = null;
+    if (!d) return;
+    e.target.getStage()!.container().style.cursor = 'default';
+    if (!d.moved) select(null);
+  }
+
+  function measurePoint(e: Konva.KonvaEventObject<MouseEvent>) {
+    const p = e.target.getStage()?.getPointerPosition();
+    if (!p) return null;
+    const ft = toFt(p.x, p.y);
+    const q = snapEnabled ? 0.5 : 0.01;
+    return { x: Math.round(ft.x / q) * q, y: Math.round(ft.y / q) * q };
+  }
+
+  function toggleMeasure(on?: boolean) {
+    const next = on ?? !measuring;
+    setMeasuring(next);
+    setMPts([]);
+    setMHover(null);
+  }
+
+  // Shortcuts local to the canvas: M measure, +/- zoom, 0 fit, Esc ends measuring.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'm' || e.key === 'M') toggleMeasure();
+      else if (e.key === 'Escape' && measuring) toggleMeasure(false);
+      else if (e.key === '+' || e.key === '=') zoomAt(zoom * 1.2);
+      else if (e.key === '-' || e.key === '_') zoomAt(zoom / 1.2);
+      else if (e.key === '0') resetView();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  /** Download the 2D plan as a PNG, stamped with the pre-design disclaimer. */
+  function exportPng() {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const url = stage.toDataURL({ pixelRatio: 2 });
+    const img = new window.Image();
+    img.onload = () => {
+      const band = 64;
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height + band;
+      const ctx = c.getContext('2d')!;
+      ctx.fillStyle = '#f6f5f1';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0);
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(0, img.height, c.width, band);
+      ctx.fillStyle = '#fafaf9';
+      ctx.font = '600 24px system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`NaqshaAI  ·  ${plot.width_ft} × ${plot.depth_ft} ft, ${plot.facing}-facing`, 24, img.height + band / 2);
+      ctx.textAlign = 'right';
+      ctx.font = '600 22px system-ui, sans-serif';
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('Pre-design aid — not an approved drawing', c.width - 24, img.height + band / 2);
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = 'naqsha-plan.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    img.src = url;
   }
 
   // ----- room move (with swap) -----
@@ -271,7 +388,16 @@ export function PlanCanvas() {
         </div>
       )}
       {plan && (
-        <Stage width={size.w} height={size.h} onMouseDown={onStageMouseDown}>
+        <Stage
+          ref={stageRef}
+          width={size.w}
+          height={size.h}
+          onMouseDown={onStageMouseDown}
+          onMouseMove={onStageMouseMove}
+          onMouseUp={onStageMouseUp}
+          onMouseLeave={onStageMouseUp}
+          onWheel={onWheel}
+        >
           <Layer>
             <Group x={offsetX} y={offsetY}>
               {/* Road */}
@@ -572,9 +698,80 @@ export function PlanCanvas() {
               {pending && <DiffOverlay scale={scale} diff={pending.diff} />}
 
               <NorthArrow x={-26} y={S(plot.depth_ft) - 20} />
+
+              {measuring && (
+                <MeasureOverlay
+                  pts={mHover && mPts.length === 1 ? [mPts[0], mHover] : mPts}
+                  scale={scale}
+                />
+              )}
             </Group>
+            {measuring && (
+              // Transparent sheet on top so measuring never drags a room.
+              <Rect
+                x={0}
+                y={0}
+                width={size.w}
+                height={size.h}
+                fill="rgba(0,0,0,0.001)"
+                onMouseEnter={(e) => (e.target.getStage()!.container().style.cursor = 'crosshair')}
+                onMouseLeave={(e) => {
+                  e.target.getStage()!.container().style.cursor = 'default';
+                  setMHover(null);
+                }}
+                onMouseMove={(e) => setMHover(measurePoint(e))}
+                onMouseDown={(e) => {
+                  e.cancelBubble = true;
+                  const p = measurePoint(e);
+                  if (!p) return;
+                  setMPts((prev) => (prev.length >= 2 ? [p] : [...prev, p]));
+                }}
+              />
+            )}
           </Layer>
         </Stage>
+      )}
+
+      {plan && (
+        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-lg border border-stone-300 bg-white/95 p-1 text-xs shadow-sm">
+          <button type="button" className="rounded px-2 py-1 hover:bg-stone-100" title="Zoom out (−)" onClick={() => zoomAt(zoom / 1.2)}>
+            −
+          </button>
+          <span className="w-10 text-center font-mono text-stone-500" data-testid="zoom-level">
+            {Math.round(zoom * 100)}%
+          </span>
+          <button type="button" className="rounded px-2 py-1 hover:bg-stone-100" title="Zoom in (+)" onClick={() => zoomAt(zoom * 1.2)}>
+            +
+          </button>
+          <button type="button" className="rounded px-2 py-1 hover:bg-stone-100" title="Fit plot (0)" onClick={resetView}>
+            Fit
+          </button>
+          <span className="mx-1 h-4 w-px bg-stone-300" />
+          <button
+            type="button"
+            data-testid="measure-tool"
+            className={`rounded px-2 py-1 ${measuring ? 'bg-stone-900 text-white' : 'hover:bg-stone-100'}`}
+            title="Measure a distance (M)"
+            onClick={() => toggleMeasure()}
+          >
+            📏 Measure
+          </button>
+          <button type="button" data-testid="export-png" className="rounded px-2 py-1 hover:bg-stone-100" title="Download the plan as a PNG image" onClick={exportPng}>
+            ⬇ PNG
+          </button>
+        </div>
+      )}
+      {plan && measuring && (
+        <div className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 rounded-md bg-stone-900/90 px-3 py-1.5 text-xs text-white shadow">
+          {mPts.length === 0 && 'Click the first point'}
+          {mPts.length === 1 && 'Click the second point'}
+          {mPts.length === 2 && 'Click to start a new measurement · Esc to finish'}
+        </div>
+      )}
+      {plan && !measuring && !readOnly && (
+        <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden rounded-md bg-white/85 px-2 py-1 text-[11px] text-stone-500 md:block">
+          Scroll to zoom · drag empty ground to pan · M to measure
+        </div>
       )}
 
       <PendingEditBanner />
@@ -1005,3 +1202,27 @@ function NorthArrow({ x, y }: { x: number; y: number }) {
 }
 
 export type { Plan };
+
+/** Dashed measuring line with a distance tag, in plan-group coordinates. */
+function MeasureOverlay({ pts, scale }: { pts: Array<{ x: number; y: number }>; scale: number }) {
+  if (pts.length === 0) return null;
+  const [a, b] = pts;
+  const dot = (p: { x: number; y: number }, k: string) => (
+    <Circle key={k} x={p.x * scale} y={p.y * scale} radius={4} fill="#ea580c" stroke="#fff" strokeWidth={1.5} listening={false} />
+  );
+  if (!b) return <Group listening={false}>{dot(a, 'a')}</Group>;
+  const dist = Math.hypot(b.x - a.x, b.y - a.y);
+  const mx = ((a.x + b.x) / 2) * scale;
+  const my = ((a.y + b.y) / 2) * scale;
+  const label = ftToFtIn(dist);
+  const w = Math.max(56, label.length * 7.5 + 14);
+  return (
+    <Group listening={false}>
+      <Line points={[a.x * scale, a.y * scale, b.x * scale, b.y * scale]} stroke="#ea580c" strokeWidth={2} dash={[7, 5]} />
+      {dot(a, 'a')}
+      {dot(b, 'b')}
+      <Rect x={mx - w / 2} y={my - 11} width={w} height={22} cornerRadius={5} fill="#ea580c" />
+      <Text x={mx - w / 2} y={my - 6} width={w} align="center" text={label} fontSize={12} fontStyle="bold" fill="#fff" />
+    </Group>
+  );
+}
