@@ -1,0 +1,199 @@
+# Pakistani-home best-practice and habitability rules.
+# Not bylaws: these are cultural / habitability recommendations.  The UI
+# surfaces them as "Recommendations", distinct from legal findings.
+
+- id: advice.kitchen_not_wall_adjacent_to_bath
+  title: Kitchen should not share a wall with a bathroom
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: rooms_not_adjacent
+  params:
+    types_a: [kitchen]
+    types_b: [bathroom, attached_bath]
+  source_document: "Pakistani home conventions (hygiene / water line separation)"
+  verified: true
+  severity: warning
+  fix_hint: "Put a lobby, store or other non-wet room between the kitchen and the bathroom."
+
+- id: advice.master_bedroom_has_attached_bath
+  title: Master bedroom should have an attached bath
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 3, max: 100}
+  check_type: room_has_attached
+  params:
+    from_type: master_bedroom
+    to_type: attached_bath
+  source_document: "Pakistani home conventions"
+  verified: true
+  severity: error
+  fix_hint: "Add an attached bath adjacent to the master bedroom and set its `attached_to` field."
+
+- id: advice.drawing_room_near_entrance
+  title: Drawing room should be reachable from the main entrance in ≤ 1 hop
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_near_entrance
+  params:
+    room_type: drawing_room
+    max_hops: 1
+    forbid_through_types: [bedroom, master_bedroom]
+  source_document: "Pakistani home conventions (guests should not cross private areas)"
+  verified: true
+  severity: error
+  fix_hint: "Move the drawing room beside the entrance or add a direct door."
+
+- id: advice.bedroom_has_exterior_window
+  title: Every bedroom must have a window on an exterior wall (or wall facing a sehan)
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_has_exterior_window
+  params:
+    types: [bedroom, master_bedroom]
+  source_document: "Habitability — natural light and ventilation"
+  verified: true
+  severity: error
+  fix_hint: "Add a window on an exterior wall or a wall that faces the open courtyard."
+
+- id: advice.drawing_room_has_exterior_window
+  title: Drawing room must have at least one exterior window
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_has_exterior_window
+  params:
+    types: [drawing_room, tv_lounge]
+  source_document: "Habitability"
+  verified: true
+  severity: error
+  fix_hint: "Add a window on an exterior wall or a wall facing the open courtyard."
+
+- id: advice.kitchen_has_exterior_opening
+  title: Kitchen must have a window or ventilator to outside air
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_ventilator_or_window
+  params:
+    types: [kitchen]
+  source_document: "Habitability"
+  verified: true
+  severity: error
+  fix_hint: "Add a window or ventilator on an exterior wall or a wall facing the sehan."
+
+- id: advice.bathroom_has_ventilator
+  title: Every bathroom must have a window or ventilator
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_ventilator_or_window
+  params:
+    types: [bathroom, attached_bath]
+  source_document: "Habitability"
+  verified: true
+  severity: error
+  fix_hint: "Add a ventilator or window to the bathroom (ideally on an exterior wall)."
+
+- id: advice.no_bedroom_door_into_kitchen
+  title: No bedroom should open directly onto the kitchen
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: rooms_not_door_adjacent
+  params:
+    types_a: [bedroom, master_bedroom]
+    types_b: [kitchen]
+  source_document: "Habitability / odours"
+  verified: true
+  severity: warning
+  fix_hint: "Route the bedroom door onto a lobby instead of the kitchen."
+
+- id: advice.min_bedroom_area
+  title: Bedrooms should be at least 80 sq ft
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_min_area
+  params:
+    types: [bedroom, master_bedroom]
+    min_sqft: 80.0
+  unit: sq ft
+  source_document: "Habitability (rule-of-thumb; confirm with team)"
+  verified: false
+  severity: warning
+  fix_hint: "Enlarge the room; current {measured} sq ft, suggested {limit} sq ft."
+
+- id: advice.min_bedroom_width
+  title: Bedrooms should be at least 8 ft wide
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_min_width
+  params:
+    types: [bedroom, master_bedroom]
+    min_ft: 8.0
+  unit: ft
+  source_document: "Habitability (rule-of-thumb; confirm with team)"
+  verified: false
+  severity: warning
+  fix_hint: "Widen the room; shortest side is {measured} ft."
+
+- id: advice.min_passage_width
+  title: Internal passages (lobbies) should be at least 3 ft wide
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: room_min_width
+  params:
+    types: [lobby]
+    min_ft: 3.0
+  unit: ft
+  source_document: "Circulation comfort"
+  verified: false
+  severity: warning
+  fix_hint: "Widen the passage to at least {limit} ft."
+
+- id: advice.kitchen_not_door_adjacent_to_drawing
+  title: Kitchen should not open directly onto the drawing room
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: rooms_not_door_adjacent
+  params:
+    types_a: [kitchen]
+    types_b: [drawing_room]
+  source_document: "Pakistani home conventions (cooking odours reach guests)"
+  verified: true
+  severity: warning
+  fix_hint: "Route the kitchen door through a lobby or dining, not the drawing room."
+
+- id: advice.car_porch_on_road_side
+  title: Car porch should be on the road (front) side of the plot
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: parking_present
+  params:
+    min_width_ft: 8.0
+    min_depth_ft: 12.0
+    must_touch_front: true
+  source_document: "Practical access"
+  verified: true
+  severity: error
+  fix_hint: "Place the car porch against the front (road) boundary."
+
+- id: advice.circulation_reachable_from_entrance
+  title: Every room must be reachable from the main entrance through doors
+  kind: advice
+  applies_to:
+    plot_size_marla: {min: 0, max: 100}
+  check_type: circulation_reachable
+  params:
+    exclude_types: [lawn, open_courtyard, car_porch]
+  source_document: "Circulation"
+  verified: true
+  severity: error
+  fix_hint: "Add a door so the isolated room(s) can be reached from the entrance."

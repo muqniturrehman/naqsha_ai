@@ -1,0 +1,193 @@
+# LDA Building & Zoning Regulations 2019 (amended 2020) — residential 5 marla.
+# Every rule below is PROVISIONAL (`verified: false`) until a compliance-lead
+# citation is added for the clause. Placeholder numeric values are clearly
+# labelled; the UI shows these as "Provisional".
+
+- id: lda.rooms_inside_plot_5marla
+  title: All built-up rooms must lie inside the plot boundary
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 0, max: 100}
+    use: residential
+  check_type: inside_buildable_area
+  params:
+    front_setback: 0.0
+    rear_setback: 0.0
+    left_setback: 0.0
+    right_setback: 0.0
+  unit: ft
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "General — plot boundary"
+  interpretation_note: >
+    Independent of specific setback rules, no part of any built-up area may
+    cross the plot's outer boundary.
+  verified: true
+  severity: error
+  fix_hint: "Move or resize the room so it sits inside the plot boundary."
+
+- id: lda.rooms_do_not_overlap
+  title: Rooms must not overlap
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 0, max: 100}
+    use: residential
+  check_type: overlap_none
+  params:
+    tolerance_sqft: 0.1
+  unit: sq ft
+  source_document: "General geometric constraint"
+  clause: "N/A (geometric)"
+  interpretation_note: >
+    Two rooms occupying the same space is a modelling error, not a bylaw
+    citation; shipped as a bylaw rule so the plan can never be marked
+    compliant with overlapping rooms.
+  verified: true
+  severity: error
+  fix_hint: "Resize one of the rooms so they no longer overlap."
+
+- id: lda.front_setback_min_5marla
+  title: Minimum front setback (5 marla residential)
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 3, max: 5}
+    use: residential
+  check_type: setback_min
+  params:
+    side: front
+    min_ft: 5.0
+  unit: ft
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm front-setback clause for 5 marla residential"
+  interpretation_note: >
+    Measured from the plot boundary at the road side to the nearest point of
+    any built-up area. Treatment of an open car porch slab is TBD.
+  verified: false
+  severity: error
+  fix_hint: "Pull the front rooms back by at least ({required} - {measured}) ft."
+
+- id: lda.rear_setback_min_5marla
+  title: Minimum rear setback (5 marla residential)
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 3, max: 5}
+    use: residential
+  check_type: setback_min
+  params:
+    side: rear
+    min_ft: 4.0
+  unit: ft
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm rear-setback clause for 5 marla residential"
+  verified: false
+  severity: error
+  fix_hint: "Pull the rear rooms forward by at least ({required} - {measured}) ft."
+
+- id: lda.ground_coverage_max_5marla
+  title: Maximum ground coverage (5 marla residential)
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 3, max: 5}
+    use: residential
+  check_type: ground_coverage_max
+  params:
+    max_pct: 90.0
+  unit: "%"
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm ground coverage percentage for 5 marla"
+  interpretation_note: >
+    Covered area / plot area. Open car porch, lawn and open courtyard are
+    excluded from the covered area by default.
+  verified: false
+  severity: error
+  fix_hint: "Reduce built-up footprint; current {measured}%, limit {limit}%."
+
+- id: lda.far_max_5marla
+  title: Maximum Floor Area Ratio (5 marla residential)
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 3, max: 5}
+    use: residential
+  check_type: far_max
+  params:
+    max_ratio: 1.80
+  unit: ratio
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm FAR for 5 marla residential"
+  verified: false
+  severity: error
+  fix_hint: "Total covered area across floors exceeds FAR limit; reduce one floor."
+
+- id: lda.height_max_residential
+  title: Maximum building height (residential)
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 0, max: 100}
+    use: residential
+  check_type: height_max
+  params:
+    max_ft: 38.0
+  unit: ft
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm max height and mumty exclusion"
+  verified: false
+  severity: error
+  fix_hint: "Reduce floor-to-floor heights or drop a floor; current {measured} ft."
+
+- id: lda.boundary_wall_height_max
+  title: Maximum boundary-wall height
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 0, max: 100}
+    use: residential
+  check_type: boundary_wall_height_max
+  params:
+    max_ft: 7.0
+  unit: ft
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm boundary-wall height limit"
+  verified: false
+  severity: warning
+  fix_hint: "Boundary walls are not modelled in the MVP; this is an informational check only."
+
+- id: lda.parking_min_one_car
+  title: On-plot parking for at least one car
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 3, max: 5}
+    use: residential
+  check_type: parking_present
+  params:
+    min_width_ft: 8.0
+    min_depth_ft: 12.0
+  unit: ft
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm mandatory parking for residential 5 marla"
+  verified: false
+  severity: error
+  fix_hint: "Add a car porch of at least 8 ft × 12 ft on the road side."
+
+- id: lda.stair_min_width_residential
+  title: Minimum clear stair width (residential)
+  kind: bylaw
+  applies_to:
+    authority: LDA
+    plot_size_marla: {min: 0, max: 100}
+    use: residential
+  check_type: stair_min_width
+  params:
+    min_ft: 3.0
+  unit: ft
+  source_document: "LDA Building & Zoning Regulations 2019 (amended 2020)"
+  clause: "TBD — confirm residential stair width minimum"
+  verified: false
+  severity: error
+  fix_hint: "Widen the stair to at least {limit} ft clear width."

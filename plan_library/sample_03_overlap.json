@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "plan_id": "03000000-0000-0000-0000-000000000000",
+    "version": 1,
+    "created_by": "library",
+    "created_at": "2026-12-16T00:00:00+00:00",
+    "brief": {
+      "raw_text": "Deliberately broken plan: bedroom overlaps the kitchen by 35 sq ft.",
+      "bedrooms": 1,
+      "bathrooms": 0,
+      "needs_drawing_room": true,
+      "needs_tv_lounge": false,
+      "needs_car_porch": true,
+      "needs_servant_quarter": false,
+      "floors": 1,
+      "extras": {}
+    },
+    "note": "Pre-design aid — not an approved drawing."
+  },
+  "plot": {
+    "width_ft": 25.0,
+    "depth_ft": 45.0,
+    "facing": "S",
+    "road_sides": ["front"],
+    "society": null,
+    "authority": "LDA"
+  },
+  "floors": [
+    {
+      "index": 0,
+      "height_ft": 10.0,
+      "rooms": [
+        {
+          "id": "03000001-0000-0000-0000-000000000000",
+          "type": "car_porch",
+          "name": "Car Porch",
+          "polygon": {
+            "outer": [
+              {"x":  0.0, "y":  0.0},
+              {"x": 10.0, "y":  0.0},
+              {"x": 10.0, "y": 12.0},
+              {"x":  0.0, "y": 12.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "03000002-0000-0000-0000-000000000000",
+          "type": "drawing_room",
+          "name": "Drawing Room",
+          "polygon": {
+            "outer": [
+              {"x": 10.0, "y":  0.0},
+              {"x": 25.0, "y":  0.0},
+              {"x": 25.0, "y": 12.0},
+              {"x": 10.0, "y": 12.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "03000003-0000-0000-0000-000000000000",
+          "type": "kitchen",
+          "name": "Kitchen",
+          "polygon": {
+            "outer": [
+              {"x":  0.0, "y": 12.0},
+              {"x": 10.0, "y": 12.0},
+              {"x": 10.0, "y": 22.0},
+              {"x":  0.0, "y": 22.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "03000004-0000-0000-0000-000000000000",
+          "type": "bedroom",
+          "name": "Bedroom (overlaps kitchen)",
+          "polygon": {
+            "outer": [
+              {"x":  5.0, "y": 15.0},
+              {"x": 20.0, "y": 15.0},
+              {"x": 20.0, "y": 25.0},
+              {"x":  5.0, "y": 25.0}
+            ],
+            "holes": []
+          },
+          "notes": "Deliberately overlaps kitchen by 5×7 = 35 sq ft."
+        }
+      ],
+      "stairs": []
+    }
+  ],
+  "walls": [],
+  "openings": [],
+  "furniture": []
+}

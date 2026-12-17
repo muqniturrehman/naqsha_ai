@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "plan_id": "5238d449-9742-5e1d-9308-a7c45bc52a79",
+    "version": 1,
+    "created_by": "library",
+    "created_at": "2026-12-16T00:00:00+00:00",
+    "brief": {
+      "raw_text": "5 marla, 3 bed, north-facing with sehan.",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "needs_drawing_room": true,
+      "needs_tv_lounge": false,
+      "needs_car_porch": true,
+      "needs_servant_quarter": false,
+      "floors": 1,
+      "extras": {
+        "source": "team-drawn synthetic examples"
+      }
+    },
+    "note": "Pre-design aid \u2014 not an approved drawing."
+  },
+  "plot": {
+    "width_ft": 25.0,
+    "depth_ft": 45.0,
+    "facing": "N",
+    "road_sides": [
+      "front"
+    ],
+    "society": null,
+    "authority": "LDA"
+  },
+  "floors": [
+    {
+      "index": 0,
+      "height_ft": 10.0,
+      "rooms": [
+        {
+          "id": "0f925f57-aa01-527b-b193-2912fb5c16a9",
+          "type": "car_porch",
+          "name": "Car Porch",
+          "polygon": {
+            "outer": [
+              {
+                "x": 0.0,
+                "y": 0.0
+              },
+              {
+                "x": 10.0,
+                "y": 0.0
+              },
+              {
+                "x": 10.0,
+                "y": 15.0
+              },
+              {
+                "x": 0.0,
+                "y": 15.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "ad66e0c7-dba6-50cd-9470-91d88e083ce1",
+          "type": "drawing_room",
+          "name": "Drawing Room",
+          "polygon": {
+            "outer": [
+              {
+                "x": 10.0,
+                "y": 0.0
+              },
+              {
+                "x": 25.0,
+                "y": 0.0
+              },
+              {
+                "x": 25.0,
+                "y": 15.0
+              },
+              {
+                "x": 10.0,
+                "y": 15.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "e36e105a-e0b3-51e8-8db0-bb99cf25ce3b",
+          "type": "lobby",
+          "name": "Lobby",
+          "polygon": {
+            "outer": [
+              {
+                "x": 0.0,
+                "y": 15.0
+              },
+              {
+                "x": 7.0,
+                "y": 15.0
+              },
+              {
+                "x": 7.0,
+                "y": 30.0
+              },
+              {
+                "x": 0.0,
+                "y": 30.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "ce072183-7fcb-5d54-9b6e-c4888a3329c2",
+          "type": "open_courtyard",
+          "name": "Sehan",
+          "polygon": {
+            "outer": [
+              {
+                "x": 7.0,
+                "y": 15.0
+              },
+              {
+                "x": 18.0,
+                "y": 15.0
+              },
+              {
+                "x": 18.0,
+                "y": 25.0
+              },
+              {
+                "x": 7.0,
+                "y": 25.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "8e42dbbe-bd06-5312-b4cf-1a5d2d37db54",
+          "type": "kitchen",
+          "name": "Kitchen",
+          "polygon": {
+            "outer": [
+              {
+                "x": 18.0,
+                "y": 15.0
+              },
+              {
+                "x": 25.0,
+                "y": 15.0
+              },
+              {
+                "x": 25.0,
+                "y": 25.0
+              },
+              {
+                "x": 18.0,
+                "y": 25.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "065fab34-1497-5dd3-bfaa-d693e3b233fc",
+          "type": "dining",
+          "name": "Dining",
+          "polygon": {
+            "outer": [
+              {
+                "x": 7.0,
+                "y": 25.0
+              },
+              {
+                "x": 18.0,
+                "y": 25.0
+              },
+              {
+                "x": 18.0,
+                "y": 30.0
+              },
+              {
+                "x": 7.0,
+                "y": 30.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "6dec65a6-ba55-5167-983e-c589242a5c00",
+          "type": "store",
+          "name": "Store",
+          "polygon": {
+            "outer": [
+              {
+                "x": 18.0,
+                "y": 25.0
+              },
+              {
+                "x": 25.0,
+                "y": 25.0
+              },
+              {
+                "x": 25.0,
+                "y": 30.0
+              },
+              {
+                "x": 18.0,
+                "y": 30.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "6cb79dd5-bbf2-56bd-90cd-d716773db4bd",
+          "type": "bedroom",
+          "name": "Bedroom 1",
+          "polygon": {
+            "outer": [
+              {
+                "x": 0.0,
+                "y": 30.0
+              },
+              {
+                "x": 12.0,
+                "y": 30.0
+              },
+              {
+                "x": 12.0,
+                "y": 38.0
+              },
+              {
+                "x": 0.0,
+                "y": 38.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "afdcb2d2-4ad9-51fd-8541-fc7a68e39752",
+          "type": "master_bedroom",
+          "name": "Master Bedroom",
+          "polygon": {
+            "outer": [
+              {
+                "x": 12.0,
+                "y": 30.0
+              },
+              {
+                "x": 25.0,
+                "y": 30.0
+              },
+              {
+                "x": 25.0,
+                "y": 38.0
+              },
+              {
+                "x": 12.0,
+                "y": 38.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "50444693-fc7c-519b-9cbc-fd7389c918cf",
+          "type": "bathroom",
+          "name": "Common Bath",
+          "polygon": {
+            "outer": [
+              {
+                "x": 0.0,
+                "y": 38.0
+              },
+              {
+                "x": 7.0,
+                "y": 38.0
+              },
+              {
+                "x": 7.0,
+                "y": 45.0
+              },
+              {
+                "x": 0.0,
+                "y": 45.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "061fc480-4e9a-5b27-afde-03e3ab03befe",
+          "type": "bedroom",
+          "name": "Bedroom 2",
+          "polygon": {
+            "outer": [
+              {
+                "x": 7.0,
+                "y": 38.0
+              },
+              {
+                "x": 16.0,
+                "y": 38.0
+              },
+              {
+                "x": 16.0,
+                "y": 45.0
+              },
+              {
+                "x": 7.0,
+                "y": 45.0
+              }
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "557fcfae-ac46-52ca-9c23-4704c8377422",
+          "type": "attached_bath",
+          "name": "Master Bath",
+          "polygon": {
+            "outer": [
+              {
+                "x": 16.0,
+                "y": 38.0
+              },
+              {
+                "x": 25.0,
+                "y": 38.0
+              },
+              {
+                "x": 25.0,
+                "y": 45.0
+              },
+              {
+                "x": 16.0,
+                "y": 45.0
+              }
+            ],
+            "holes": []
+          },
+          "attached_to": "afdcb2d2-4ad9-51fd-8541-fc7a68e39752"
+        }
+      ],
+      "stairs": []
+    }
+  ],
+  "walls": [],
+  "openings": [],
+  "furniture": []
+}

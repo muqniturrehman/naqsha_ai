@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "plan_id": "05000000-0000-0000-0000-000000000000",
+    "version": 1,
+    "created_by": "library",
+    "created_at": "2026-12-16T00:00:00+00:00",
+    "brief": {
+      "raw_text": "Deliberately broken plan: kitchen shares a wall with a bathroom, and the inner bedroom has no exterior wall at all.",
+      "bedrooms": 3,
+      "bathrooms": 1,
+      "needs_drawing_room": true,
+      "needs_tv_lounge": false,
+      "needs_car_porch": true,
+      "needs_servant_quarter": false,
+      "floors": 1,
+      "extras": {}
+    },
+    "note": "Pre-design aid — not an approved drawing."
+  },
+  "plot": {
+    "width_ft": 25.0,
+    "depth_ft": 45.0,
+    "facing": "S",
+    "road_sides": ["front"],
+    "society": null,
+    "authority": "LDA"
+  },
+  "floors": [
+    {
+      "index": 0,
+      "height_ft": 10.0,
+      "rooms": [
+        {
+          "id": "05000001-0000-0000-0000-000000000000",
+          "type": "car_porch",
+          "name": "Car Porch",
+          "polygon": {
+            "outer": [
+              {"x":  0.0, "y":  0.0},
+              {"x": 10.0, "y":  0.0},
+              {"x": 10.0, "y": 12.0},
+              {"x":  0.0, "y": 12.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "05000002-0000-0000-0000-000000000000",
+          "type": "drawing_room",
+          "name": "Drawing Room",
+          "polygon": {
+            "outer": [
+              {"x": 10.0, "y":  0.0},
+              {"x": 25.0, "y":  0.0},
+              {"x": 25.0, "y": 12.0},
+              {"x": 10.0, "y": 12.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "05000003-0000-0000-0000-000000000000",
+          "type": "kitchen",
+          "name": "Kitchen (against bath — bad)",
+          "polygon": {
+            "outer": [
+              {"x":  0.0, "y": 12.0},
+              {"x": 10.0, "y": 12.0},
+              {"x": 10.0, "y": 22.0},
+              {"x":  0.0, "y": 22.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "05000004-0000-0000-0000-000000000000",
+          "type": "bathroom",
+          "name": "Bath (shares wall with kitchen)",
+          "polygon": {
+            "outer": [
+              {"x": 10.0, "y": 12.0},
+              {"x": 17.0, "y": 12.0},
+              {"x": 17.0, "y": 22.0},
+              {"x": 10.0, "y": 22.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "05000005-0000-0000-0000-000000000000",
+          "type": "lobby",
+          "name": "East Lobby",
+          "polygon": {
+            "outer": [
+              {"x": 17.0, "y": 12.0},
+              {"x": 25.0, "y": 12.0},
+              {"x": 25.0, "y": 22.0},
+              {"x": 17.0, "y": 22.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "05000006-0000-0000-0000-000000000000",
+          "type": "lobby",
+          "name": "West Lobby",
+          "polygon": {
+            "outer": [
+              {"x":  0.0, "y": 22.0},
+              {"x":  8.0, "y": 22.0},
+              {"x":  8.0, "y": 32.0},
+              {"x":  0.0, "y": 32.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "05000007-0000-0000-0000-000000000000",
+          "type": "bedroom",
+          "name": "Enclosed Bedroom (no exterior wall)",
+          "polygon": {
+            "outer": [
+              {"x":  8.0, "y": 22.0},
+              {"x": 17.0, "y": 22.0},
+              {"x": 17.0, "y": 32.0},
+              {"x":  8.0, "y": 32.0}
+            ],
+            "holes": []
+          },
+          "notes": "All four edges are shared with other rooms — this bedroom has 0 exterior walls."
+        },
+        {
+          "id": "05000008-0000-0000-0000-000000000000",
+          "type": "lobby",
+          "name": "Right Lobby",
+          "polygon": {
+            "outer": [
+              {"x": 17.0, "y": 22.0},
+              {"x": 25.0, "y": 22.0},
+              {"x": 25.0, "y": 32.0},
+              {"x": 17.0, "y": 32.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "05000009-0000-0000-0000-000000000000",
+          "type": "bedroom",
+          "name": "Bedroom 1",
+          "polygon": {
+            "outer": [
+              {"x":  0.0, "y": 32.0},
+              {"x": 12.0, "y": 32.0},
+              {"x": 12.0, "y": 45.0},
+              {"x":  0.0, "y": 45.0}
+            ],
+            "holes": []
+          }
+        },
+        {
+          "id": "0500000a-0000-0000-0000-000000000000",
+          "type": "master_bedroom",
+          "name": "Master Bedroom",
+          "polygon": {
+            "outer": [
+              {"x": 12.0, "y": 32.0},
+              {"x": 25.0, "y": 32.0},
+              {"x": 25.0, "y": 45.0},
+              {"x": 12.0, "y": 45.0}
+            ],
+            "holes": []
+          }
+        }
+      ],
+      "stairs": []
+    }
+  ],
+  "walls": [],
+  "openings": [],
+  "furniture": []
+}

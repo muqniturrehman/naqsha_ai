@@ -1,0 +1,40 @@
+# One-command demo: backend + frontend behind one Compose file.
+#   docker compose up --build
+# Then open http://localhost:8080.
+#
+# Backend runs on 8000 inside the network; nginx on the frontend side
+# proxies /api/* to it. NAQSHA_DEMO_MODE=1 by default so the five demo
+# briefs work even without an OPENAI_API_KEY.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      NAQSHA_DEMO_MODE: "1"
+      NAQSHA_DB_URL: "sqlite:////data/naqsha.db"
+      # Uncomment and paste your Groq (or other OpenAI-compatible) key
+      # to use the live LLM instead of the mock library responder.
+      # OPENAI_API_KEY: "gsk_..."
+      # OPENAI_BASE_URL: "https://api.groq.com/openai/v1"
+      # OPENAI_MODEL: "llama-3.3-70b-versatile"
+      NAQSHA_CORS_ORIGINS: "http://localhost:8080"
+    volumes:
+      - backend-data:/data
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      BACKEND_URL: "http://backend:8000"
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  backend-data:

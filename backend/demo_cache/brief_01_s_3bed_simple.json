@@ -1,0 +1,1570 @@
+{
+  "brief_text_contains": [
+    "3 bed",
+    "south-facing",
+    "drawing",
+    "porch",
+    "attached"
+  ],
+  "facing": "S",
+  "plan": {
+    "meta": {
+      "plan_id": "fb110d89-2f89-49ca-9933-c5af82d9442b",
+      "version": 1,
+      "created_by": "llm",
+      "created_at": "2026-12-17T15:36:43.237152+00:00",
+      "brief": {
+        "raw_text": "5 marla, south-facing, 3 bedrooms with attached bath for the master, drawing room near the gate and a car porch.",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "attached_baths": 1,
+        "needs_drawing_room": true,
+        "needs_tv_lounge": false,
+        "needs_dining": true,
+        "needs_car_porch": true,
+        "needs_servant_quarter": false,
+        "needs_store": true,
+        "needs_lawn": false,
+        "needs_sehan": false,
+        "needs_prayer_room": false,
+        "kitchen_type": "closed",
+        "special_notes": null,
+        "floors": 1,
+        "extras": {}
+      },
+      "note": "Pre-design aid — not an approved drawing."
+    },
+    "plot": {
+      "width_ft": 25.0,
+      "depth_ft": 45.0,
+      "facing": "S",
+      "road_sides": [
+        "front"
+      ],
+      "society": null,
+      "authority": "LDA"
+    },
+    "floors": [
+      {
+        "index": 0,
+        "height_ft": 10.0,
+        "rooms": [
+          {
+            "id": "5726644a-bfb8-495c-8ed1-b762fa5987a4",
+            "type": "car_porch",
+            "name": "Car Porch",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                {
+                  "x": 10.0,
+                  "y": 0.0
+                },
+                {
+                  "x": 10.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 0.0,
+                  "y": 15.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "60f0c379-2371-429a-acb2-9c3e02c308a5",
+            "type": "drawing_room",
+            "name": "Drawing Room",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 10.0,
+                  "y": 0.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 0.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 10.0,
+                  "y": 15.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "895dfaef-b74a-447d-aa50-c672615cc796",
+            "type": "lobby",
+            "name": "Lobby",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 0.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 7.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 7.0,
+                  "y": 30.0
+                },
+                {
+                  "x": 0.0,
+                  "y": 30.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "a50230bf-591c-4275-8c91-57f3afaa4c2a",
+            "type": "open_courtyard",
+            "name": "Sehan",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 7.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 18.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 18.0,
+                  "y": 25.0
+                },
+                {
+                  "x": 7.0,
+                  "y": 25.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "6ff3f949-67b7-42e6-9e94-cf45338bdc6f",
+            "type": "kitchen",
+            "name": "Kitchen",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 18.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 15.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 25.0
+                },
+                {
+                  "x": 18.0,
+                  "y": 25.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "32c8cb65-5fbb-49c2-9a78-c20b9ca0ba82",
+            "type": "dining",
+            "name": "Dining",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 7.0,
+                  "y": 25.0
+                },
+                {
+                  "x": 18.0,
+                  "y": 25.0
+                },
+                {
+                  "x": 18.0,
+                  "y": 30.0
+                },
+                {
+                  "x": 7.0,
+                  "y": 30.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "0e972cd3-182f-4b1a-a346-0e99486a0f08",
+            "type": "store",
+            "name": "Store",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 18.0,
+                  "y": 25.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 25.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 30.0
+                },
+                {
+                  "x": 18.0,
+                  "y": 30.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "3d421f15-b47a-492d-94ce-fd72a92df093",
+            "type": "bedroom",
+            "name": "Bedroom 1",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 0.0,
+                  "y": 30.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 30.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 0.0,
+                  "y": 38.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "1892a971-1cd5-45fc-860c-428c745e18b1",
+            "type": "master_bedroom",
+            "name": "Master Bedroom",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 12.0,
+                  "y": 30.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 30.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 38.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "d906c83b-65bc-4233-83f2-80dda6fa3a08",
+            "type": "bathroom",
+            "name": "Common Bath",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 0.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 7.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 7.0,
+                  "y": 45.0
+                },
+                {
+                  "x": 0.0,
+                  "y": 45.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "f850c836-58bf-4df3-ad84-d7f7f1559c73",
+            "type": "bedroom",
+            "name": "Bedroom 2",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 7.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 16.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 16.0,
+                  "y": 45.0
+                },
+                {
+                  "x": 7.0,
+                  "y": 45.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": null,
+            "notes": null
+          },
+          {
+            "id": "8b2bdbc2-28eb-407c-bb84-6c6fc0599545",
+            "type": "attached_bath",
+            "name": "Master Bath",
+            "polygon": {
+              "outer": [
+                {
+                  "x": 16.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 38.0
+                },
+                {
+                  "x": 25.0,
+                  "y": 45.0
+                },
+                {
+                  "x": 16.0,
+                  "y": 45.0
+                }
+              ],
+              "holes": []
+            },
+            "attached_to": "1892a971-1cd5-45fc-860c-428c745e18b1",
+            "notes": null
+          }
+        ],
+        "stairs": []
+      }
+    ],
+    "walls": [
+      {
+        "id": "26a25854-c580-587b-a341-ba95c26300e8",
+        "a": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "b": {
+          "x": 10.0,
+          "y": 0.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "5726644a-bfb8-495c-8ed1-b762fa5987a4"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "e58d36e2-8dab-5e6e-9295-509d79755ce7",
+        "a": {
+          "x": 10.0,
+          "y": 0.0
+        },
+        "b": {
+          "x": 10.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "5726644a-bfb8-495c-8ed1-b762fa5987a4",
+          "60f0c379-2371-429a-acb2-9c3e02c308a5"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "746fac96-2db3-5887-9285-ae471df05d71",
+        "a": {
+          "x": 7.0,
+          "y": 15.0
+        },
+        "b": {
+          "x": 0.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "5726644a-bfb8-495c-8ed1-b762fa5987a4",
+          "895dfaef-b74a-447d-aa50-c672615cc796"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "f0e32a9b-e5db-5bb8-bdb5-757f9f61bb03",
+        "a": {
+          "x": 10.0,
+          "y": 15.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "5726644a-bfb8-495c-8ed1-b762fa5987a4",
+          "a50230bf-591c-4275-8c91-57f3afaa4c2a"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "4ae20ec7-70f3-5a1d-a4f4-f0bf42a4e995",
+        "a": {
+          "x": 0.0,
+          "y": 15.0
+        },
+        "b": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "5726644a-bfb8-495c-8ed1-b762fa5987a4"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "b925fefd-f5f2-5885-84f9-88200eccbf09",
+        "a": {
+          "x": 10.0,
+          "y": 0.0
+        },
+        "b": {
+          "x": 25.0,
+          "y": 0.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "60f0c379-2371-429a-acb2-9c3e02c308a5"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "f11821fe-674c-5210-9dc3-947ff153c2d9",
+        "a": {
+          "x": 25.0,
+          "y": 0.0
+        },
+        "b": {
+          "x": 25.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "60f0c379-2371-429a-acb2-9c3e02c308a5"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "69c16b26-c1e7-5d7d-9d77-1346147ae49f",
+        "a": {
+          "x": 18.0,
+          "y": 15.0
+        },
+        "b": {
+          "x": 10.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "60f0c379-2371-429a-acb2-9c3e02c308a5",
+          "a50230bf-591c-4275-8c91-57f3afaa4c2a"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "7d7199a7-a30f-565b-b98e-5347fca34b59",
+        "a": {
+          "x": 25.0,
+          "y": 15.0
+        },
+        "b": {
+          "x": 18.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "60f0c379-2371-429a-acb2-9c3e02c308a5",
+          "6ff3f949-67b7-42e6-9e94-cf45338bdc6f"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "def5e44d-f9e9-50bc-b905-56fe28d4ef0a",
+        "a": {
+          "x": 7.0,
+          "y": 15.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 25.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "895dfaef-b74a-447d-aa50-c672615cc796",
+          "a50230bf-591c-4275-8c91-57f3afaa4c2a"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "87f0cf0f-8ccc-5716-bec4-3071932173ca",
+        "a": {
+          "x": 0.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 0.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "895dfaef-b74a-447d-aa50-c672615cc796"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "8e806dea-4083-534d-8d4f-d4938f3070e9",
+        "a": {
+          "x": 25.0,
+          "y": 15.0
+        },
+        "b": {
+          "x": 25.0,
+          "y": 25.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "6ff3f949-67b7-42e6-9e94-cf45338bdc6f"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "088464d3-e32e-5878-b749-6744e79daacd",
+        "a": {
+          "x": 18.0,
+          "y": 25.0
+        },
+        "b": {
+          "x": 18.0,
+          "y": 15.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "6ff3f949-67b7-42e6-9e94-cf45338bdc6f",
+          "a50230bf-591c-4275-8c91-57f3afaa4c2a"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "fe2fa909-1e0e-5db7-8ed7-b51f26fd5ffc",
+        "a": {
+          "x": 7.0,
+          "y": 25.0
+        },
+        "b": {
+          "x": 18.0,
+          "y": 25.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "32c8cb65-5fbb-49c2-9a78-c20b9ca0ba82",
+          "a50230bf-591c-4275-8c91-57f3afaa4c2a"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "105a027a-8fc7-526a-b4d4-f26d9af45879",
+        "a": {
+          "x": 12.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 30.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "32c8cb65-5fbb-49c2-9a78-c20b9ca0ba82",
+          "3d421f15-b47a-492d-94ce-fd72a92df093"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "f7ed0d10-e7c1-5112-8431-b8e9ccef4cd5",
+        "a": {
+          "x": 7.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 25.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "32c8cb65-5fbb-49c2-9a78-c20b9ca0ba82",
+          "895dfaef-b74a-447d-aa50-c672615cc796"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "3816abde-7729-52f9-aad4-6a38497d579c",
+        "a": {
+          "x": 18.0,
+          "y": 25.0
+        },
+        "b": {
+          "x": 25.0,
+          "y": 25.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "0e972cd3-182f-4b1a-a346-0e99486a0f08",
+          "6ff3f949-67b7-42e6-9e94-cf45338bdc6f"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "75ad8915-0854-56eb-92d4-0a58ea199214",
+        "a": {
+          "x": 25.0,
+          "y": 25.0
+        },
+        "b": {
+          "x": 25.0,
+          "y": 30.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "0e972cd3-182f-4b1a-a346-0e99486a0f08"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "4f86d904-63a0-55ac-9403-5ff9462671e9",
+        "a": {
+          "x": 25.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 18.0,
+          "y": 30.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "0e972cd3-182f-4b1a-a346-0e99486a0f08",
+          "1892a971-1cd5-45fc-860c-428c745e18b1"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "8b150b0d-d96e-5127-85f8-d438f8d97ff8",
+        "a": {
+          "x": 18.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 18.0,
+          "y": 25.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "0e972cd3-182f-4b1a-a346-0e99486a0f08",
+          "32c8cb65-5fbb-49c2-9a78-c20b9ca0ba82"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "7724682a-00e6-5eee-bee3-c71f141cccb9",
+        "a": {
+          "x": 0.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 30.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "3d421f15-b47a-492d-94ce-fd72a92df093",
+          "895dfaef-b74a-447d-aa50-c672615cc796"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "ff7bfdd8-17aa-5a42-aa32-492367beafa9",
+        "a": {
+          "x": 7.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 0.0,
+          "y": 38.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "3d421f15-b47a-492d-94ce-fd72a92df093",
+          "d906c83b-65bc-4233-83f2-80dda6fa3a08"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "b0c9864b-3bbb-519d-934a-226a980753f2",
+        "a": {
+          "x": 12.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 38.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "3d421f15-b47a-492d-94ce-fd72a92df093",
+          "f850c836-58bf-4df3-ad84-d7f7f1559c73"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "e69aaa14-0697-5217-81a1-98d8efc8a63c",
+        "a": {
+          "x": 0.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 0.0,
+          "y": 30.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "3d421f15-b47a-492d-94ce-fd72a92df093"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "0a9b85cf-353f-5499-8e01-6bcf7422ba1e",
+        "a": {
+          "x": 12.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 18.0,
+          "y": 30.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "1892a971-1cd5-45fc-860c-428c745e18b1",
+          "32c8cb65-5fbb-49c2-9a78-c20b9ca0ba82"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "9d3e9ce0-ce42-5523-a9d4-f9a86cfcbbc3",
+        "a": {
+          "x": 25.0,
+          "y": 30.0
+        },
+        "b": {
+          "x": 25.0,
+          "y": 38.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "1892a971-1cd5-45fc-860c-428c745e18b1"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "d99d1567-a1b2-507e-a7cc-da7884d1f622",
+        "a": {
+          "x": 16.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 12.0,
+          "y": 38.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "1892a971-1cd5-45fc-860c-428c745e18b1",
+          "f850c836-58bf-4df3-ad84-d7f7f1559c73"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "a7d1e7c8-55b8-5e56-a2ee-06c22fff2b26",
+        "a": {
+          "x": 25.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 16.0,
+          "y": 38.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "1892a971-1cd5-45fc-860c-428c745e18b1",
+          "8b2bdbc2-28eb-407c-bb84-6c6fc0599545"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "ec660434-f7ad-5073-8d4c-827d7e79f3de",
+        "a": {
+          "x": 12.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 12.0,
+          "y": 30.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "1892a971-1cd5-45fc-860c-428c745e18b1",
+          "3d421f15-b47a-492d-94ce-fd72a92df093"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "19700609-25fe-5971-8c00-c70db7050a10",
+        "a": {
+          "x": 7.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 45.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "d906c83b-65bc-4233-83f2-80dda6fa3a08",
+          "f850c836-58bf-4df3-ad84-d7f7f1559c73"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "7e8ca82f-e513-5bc8-b9bd-a9cecfebf235",
+        "a": {
+          "x": 7.0,
+          "y": 45.0
+        },
+        "b": {
+          "x": 0.0,
+          "y": 45.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "d906c83b-65bc-4233-83f2-80dda6fa3a08"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "3656fb8b-deef-558c-a045-6c25f5d01e90",
+        "a": {
+          "x": 0.0,
+          "y": 45.0
+        },
+        "b": {
+          "x": 0.0,
+          "y": 38.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "d906c83b-65bc-4233-83f2-80dda6fa3a08"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "be45e7a6-7d7e-514b-b3d7-a505e7f1a9db",
+        "a": {
+          "x": 16.0,
+          "y": 45.0
+        },
+        "b": {
+          "x": 7.0,
+          "y": 45.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "f850c836-58bf-4df3-ad84-d7f7f1559c73"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "46257caf-326a-5156-86fd-cbf3f174f66b",
+        "a": {
+          "x": 25.0,
+          "y": 38.0
+        },
+        "b": {
+          "x": 25.0,
+          "y": 45.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "8b2bdbc2-28eb-407c-bb84-6c6fc0599545"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "4d5e3887-0577-571c-aad2-3bc8c9f3af05",
+        "a": {
+          "x": 25.0,
+          "y": 45.0
+        },
+        "b": {
+          "x": 16.0,
+          "y": 45.0
+        },
+        "thickness_ft": 0.75,
+        "exterior": true,
+        "room_ids": [
+          "8b2bdbc2-28eb-407c-bb84-6c6fc0599545"
+        ],
+        "bearing": false
+      },
+      {
+        "id": "15c2127e-626f-5838-88c6-1bf380f44199",
+        "a": {
+          "x": 16.0,
+          "y": 45.0
+        },
+        "b": {
+          "x": 16.0,
+          "y": 38.0
+        },
+        "thickness_ft": 0.375,
+        "exterior": false,
+        "room_ids": [
+          "8b2bdbc2-28eb-407c-bb84-6c6fc0599545",
+          "f850c836-58bf-4df3-ad84-d7f7f1559c73"
+        ],
+        "bearing": false
+      }
+    ],
+    "openings": [
+      {
+        "id": "88a88ca7-902c-40be-8545-1afd0cc959ea",
+        "kind": "door",
+        "wall_id": "b925fefd-f5f2-5885-84f9-88200eccbf09",
+        "offset_ft": 5.75,
+        "width_ft": 3.5,
+        "height_ft": 7.0,
+        "sill_ft": 0.0,
+        "swing": "right",
+        "exterior_facing": true
+      },
+      {
+        "id": "7d9cdb71-cea2-4084-82e2-b7a4effb45a5",
+        "kind": "door",
+        "wall_id": "8b150b0d-d96e-5127-85f8-d438f8d97ff8",
+        "offset_ft": 1.0,
+        "width_ft": 3.0,
+        "height_ft": 7.0,
+        "sill_ft": 0.0,
+        "swing": "none",
+        "exterior_facing": false
+      },
+      {
+        "id": "7480d251-5382-4964-8c99-53706ccee896",
+        "kind": "door",
+        "wall_id": "7724682a-00e6-5eee-bee3-c71f141cccb9",
+        "offset_ft": 2.0,
+        "width_ft": 3.0,
+        "height_ft": 7.0,
+        "sill_ft": 0.0,
+        "swing": "none",
+        "exterior_facing": false
+      },
+      {
+        "id": "5b8bf3c2-8584-48a1-a9ca-80abe35c605e",
+        "kind": "door",
+        "wall_id": "0a9b85cf-353f-5499-8e01-6bcf7422ba1e",
+        "offset_ft": 1.5,
+        "width_ft": 3.0,
+        "height_ft": 7.0,
+        "sill_ft": 0.0,
+        "swing": "none",
+        "exterior_facing": false
+      },
+      {
+        "id": "97d58cbc-ff35-49e9-90c7-595800f158c6",
+        "kind": "window",
+        "wall_id": "b925fefd-f5f2-5885-84f9-88200eccbf09",
+        "offset_ft": 5.5,
+        "width_ft": 4.0,
+        "height_ft": 4.0,
+        "sill_ft": 3.0,
+        "swing": "none",
+        "exterior_facing": true
+      },
+      {
+        "id": "65ef3d17-c000-4321-a883-41006a76f716",
+        "kind": "window",
+        "wall_id": "8e806dea-4083-534d-8d4f-d4938f3070e9",
+        "offset_ft": 3.0,
+        "width_ft": 4.0,
+        "height_ft": 4.0,
+        "sill_ft": 3.0,
+        "swing": "none",
+        "exterior_facing": true
+      },
+      {
+        "id": "85611b0e-bf3a-4ed4-aa9b-db307fcbf26d",
+        "kind": "window",
+        "wall_id": "e69aaa14-0697-5217-81a1-98d8efc8a63c",
+        "offset_ft": 2.0,
+        "width_ft": 4.0,
+        "height_ft": 4.0,
+        "sill_ft": 3.0,
+        "swing": "none",
+        "exterior_facing": true
+      },
+      {
+        "id": "ed174a0f-8307-42e4-8baf-b799f1f03af3",
+        "kind": "window",
+        "wall_id": "9d3e9ce0-ce42-5523-a9d4-f9a86cfcbbc3",
+        "offset_ft": 2.0,
+        "width_ft": 4.0,
+        "height_ft": 4.0,
+        "sill_ft": 3.0,
+        "swing": "none",
+        "exterior_facing": true
+      },
+      {
+        "id": "42d6fc58-b8f6-4896-8fac-eee3208c963d",
+        "kind": "window",
+        "wall_id": "be45e7a6-7d7e-514b-b3d7-a505e7f1a9db",
+        "offset_ft": 2.5,
+        "width_ft": 4.0,
+        "height_ft": 4.0,
+        "sill_ft": 3.0,
+        "swing": "none",
+        "exterior_facing": true
+      },
+      {
+        "id": "b501d6f3-7ce8-4841-ada0-b0fcaa253f25",
+        "kind": "ventilator",
+        "wall_id": "7e8ca82f-e513-5bc8-b9bd-a9cecfebf235",
+        "offset_ft": 2.75,
+        "width_ft": 1.5,
+        "height_ft": 1.5,
+        "sill_ft": 6.0,
+        "swing": "none",
+        "exterior_facing": true
+      },
+      {
+        "id": "8b670248-d3e4-41b1-971f-b5d84e4f2c75",
+        "kind": "ventilator",
+        "wall_id": "4d5e3887-0577-571c-aad2-3bc8c9f3af05",
+        "offset_ft": 3.75,
+        "width_ft": 1.5,
+        "height_ft": 1.5,
+        "sill_ft": 6.0,
+        "swing": "none",
+        "exterior_facing": true
+      }
+    ],
+    "furniture": []
+  },
+  "report": {
+    "legal": [
+      {
+        "rule_id": "lda.rooms_inside_plot_5marla",
+        "rule_title": "All built-up rooms must lie inside the plot boundary",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": "ft",
+        "affected": {},
+        "message": "all rooms inside buildable area",
+        "fix_hint": "Move or resize the room so it sits inside the plot boundary.",
+        "clause": "General — plot boundary"
+      },
+      {
+        "rule_id": "lda.rooms_do_not_overlap",
+        "rule_title": "Rooms must not overlap",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": "sq ft",
+        "affected": {},
+        "message": "no overlaps across 12 rooms",
+        "fix_hint": "Resize one of the rooms so they no longer overlap.",
+        "clause": "N/A (geometric)"
+      },
+      {
+        "rule_id": "lda.front_setback_min_5marla",
+        "rule_title": "Minimum front setback (5 marla residential)",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "fail",
+        "provisional": true,
+        "measured": 0.0,
+        "limit": 5.0,
+        "unit": "ft",
+        "affected": {
+          "room_ids": [
+            "60f0c379-2371-429a-acb2-9c3e02c308a5"
+          ]
+        },
+        "message": "front setback is 0.00 ft; required 5.0 ft (violating room: Drawing Room)",
+        "fix_hint": "Pull the front rooms back by at least (5.00 - 0.00) ft.",
+        "clause": "TBD — confirm front-setback clause for 5 marla residential"
+      },
+      {
+        "rule_id": "lda.rear_setback_min_5marla",
+        "rule_title": "Minimum rear setback (5 marla residential)",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "fail",
+        "provisional": true,
+        "measured": 0.0,
+        "limit": 4.0,
+        "unit": "ft",
+        "affected": {
+          "room_ids": [
+            "d906c83b-65bc-4233-83f2-80dda6fa3a08"
+          ]
+        },
+        "message": "rear setback is 0.00 ft; required 4.0 ft (violating room: Common Bath)",
+        "fix_hint": "Pull the rear rooms forward by at least (4.00 - 0.00) ft.",
+        "clause": "TBD — confirm rear-setback clause for 5 marla residential"
+      },
+      {
+        "rule_id": "lda.ground_coverage_max_5marla",
+        "rule_title": "Maximum ground coverage (5 marla residential)",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "pass",
+        "provisional": true,
+        "measured": 76.89,
+        "limit": 90.0,
+        "unit": "%",
+        "affected": {},
+        "message": "Ground coverage is 76.9%; limit 90.0%",
+        "fix_hint": "Reduce built-up footprint; current 76.89%, limit 90.00%.",
+        "clause": "TBD — confirm ground coverage percentage for 5 marla"
+      },
+      {
+        "rule_id": "lda.far_max_5marla",
+        "rule_title": "Maximum Floor Area Ratio (5 marla residential)",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "pass",
+        "provisional": true,
+        "measured": 0.769,
+        "limit": 1.8,
+        "unit": "ratio",
+        "affected": {},
+        "message": "FAR is 0.77; limit 1.8",
+        "fix_hint": "Total covered area across floors exceeds FAR limit; reduce one floor.",
+        "clause": "TBD — confirm FAR for 5 marla residential"
+      },
+      {
+        "rule_id": "lda.height_max_residential",
+        "rule_title": "Maximum building height (residential)",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "pass",
+        "provisional": true,
+        "measured": 10.0,
+        "limit": 38.0,
+        "unit": "ft",
+        "affected": {},
+        "message": "Total building height is 10.0 ft; limit 38.0 ft",
+        "fix_hint": "Reduce floor-to-floor heights or drop a floor; current 10.00 ft.",
+        "clause": "TBD — confirm max height and mumty exclusion"
+      },
+      {
+        "rule_id": "lda.boundary_wall_height_max",
+        "rule_title": "Maximum boundary-wall height",
+        "kind": "bylaw",
+        "severity": "warning",
+        "status": "not_applicable",
+        "provisional": true,
+        "measured": null,
+        "limit": null,
+        "unit": "ft",
+        "affected": {},
+        "message": "boundary walls are not modelled in the MVP",
+        "fix_hint": "Boundary walls are not modelled in the MVP; this is an informational check only.",
+        "clause": "TBD — confirm boundary-wall height limit"
+      },
+      {
+        "rule_id": "lda.parking_min_one_car",
+        "rule_title": "On-plot parking for at least one car",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "pass",
+        "provisional": true,
+        "measured": null,
+        "limit": null,
+        "unit": "ft",
+        "affected": {},
+        "message": "1 suitable car porch",
+        "fix_hint": "Add a car porch of at least 8 ft × 12 ft on the road side.",
+        "clause": "TBD — confirm mandatory parking for residential 5 marla"
+      },
+      {
+        "rule_id": "lda.stair_min_width_residential",
+        "rule_title": "Minimum clear stair width (residential)",
+        "kind": "bylaw",
+        "severity": "error",
+        "status": "not_applicable",
+        "provisional": true,
+        "measured": null,
+        "limit": null,
+        "unit": "ft",
+        "affected": {},
+        "message": "no stairs in this plan",
+        "fix_hint": "Widen the stair to at least  ft clear width.",
+        "clause": "TBD — confirm residential stair width minimum"
+      }
+    ],
+    "recommendations": [
+      {
+        "rule_id": "advice.kitchen_not_wall_adjacent_to_bath",
+        "rule_title": "Kitchen should not share a wall with a bathroom",
+        "kind": "advice",
+        "severity": "warning",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "no kitchen shares a wall with attached_bath/bathroom",
+        "fix_hint": "Put a lobby, store or other non-wet room between the kitchen and the bathroom.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.master_bedroom_has_attached_bath",
+        "rule_title": "Master bedroom should have an attached bath",
+        "kind": "advice",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "every master_bedroom has an attached attached_bath",
+        "fix_hint": "Add an attached bath adjacent to the master bedroom and set its `attached_to` field.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.drawing_room_near_entrance",
+        "rule_title": "Drawing room should be reachable from the main entrance in ≤ 1 hop",
+        "kind": "advice",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "drawing_room reachable from entrance within 1 hop(s)",
+        "fix_hint": "Move the drawing room beside the entrance or add a direct door.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.bedroom_has_exterior_window",
+        "rule_title": "Every bedroom must have a window on an exterior wall (or wall facing a sehan)",
+        "kind": "advice",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "every bedroom/master_bedroom has an exterior window",
+        "fix_hint": "Add a window on an exterior wall or a wall that faces the open courtyard.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.drawing_room_has_exterior_window",
+        "rule_title": "Drawing room must have at least one exterior window",
+        "kind": "advice",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "every drawing_room/tv_lounge has an exterior window",
+        "fix_hint": "Add a window on an exterior wall or a wall facing the open courtyard.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.kitchen_has_exterior_opening",
+        "rule_title": "Kitchen must have a window or ventilator to outside air",
+        "kind": "advice",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "every kitchen has a window or ventilator to outside",
+        "fix_hint": "Add a window or ventilator on an exterior wall or a wall facing the sehan.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.bathroom_has_ventilator",
+        "rule_title": "Every bathroom must have a window or ventilator",
+        "kind": "advice",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "every bathroom/attached_bath has a window or ventilator to outside",
+        "fix_hint": "Add a ventilator or window to the bathroom (ideally on an exterior wall).",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.no_bedroom_door_into_kitchen",
+        "rule_title": "No bedroom should open directly onto the kitchen",
+        "kind": "advice",
+        "severity": "warning",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "no door between master_bedroom/bedroom and kitchen",
+        "fix_hint": "Route the bedroom door onto a lobby instead of the kitchen.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.min_bedroom_area",
+        "rule_title": "Bedrooms should be at least 80 sq ft",
+        "kind": "advice",
+        "severity": "warning",
+        "status": "fail",
+        "provisional": true,
+        "measured": 63.0,
+        "limit": 80.0,
+        "unit": "sq ft",
+        "affected": {
+          "room_ids": [
+            "f850c836-58bf-4df3-ad84-d7f7f1559c73"
+          ]
+        },
+        "message": "under minimum area: Bedroom 2 (63 sq ft)",
+        "fix_hint": "Enlarge the room; current 63.00 sq ft, suggested 80.00 sq ft.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.min_bedroom_width",
+        "rule_title": "Bedrooms should be at least 8 ft wide",
+        "kind": "advice",
+        "severity": "warning",
+        "status": "fail",
+        "provisional": true,
+        "measured": 7.0,
+        "limit": 8.0,
+        "unit": "ft",
+        "affected": {
+          "room_ids": [
+            "f850c836-58bf-4df3-ad84-d7f7f1559c73"
+          ]
+        },
+        "message": "under minimum width: Bedroom 2 (7.0 ft)",
+        "fix_hint": "Widen the room; shortest side is 7.00 ft.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.min_passage_width",
+        "rule_title": "Internal passages (lobbies) should be at least 3 ft wide",
+        "kind": "advice",
+        "severity": "warning",
+        "status": "pass",
+        "provisional": true,
+        "measured": null,
+        "limit": 3.0,
+        "unit": "ft",
+        "affected": {},
+        "message": "all 1 rooms >= 3.0 ft wide",
+        "fix_hint": "Widen the passage to at least 3.00 ft.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.kitchen_not_door_adjacent_to_drawing",
+        "rule_title": "Kitchen should not open directly onto the drawing room",
+        "kind": "advice",
+        "severity": "warning",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "no door between kitchen and drawing_room",
+        "fix_hint": "Route the kitchen door through a lobby or dining, not the drawing room.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.car_porch_on_road_side",
+        "rule_title": "Car porch should be on the road (front) side of the plot",
+        "kind": "advice",
+        "severity": "error",
+        "status": "pass",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {},
+        "message": "1 suitable car porch",
+        "fix_hint": "Place the car porch against the front (road) boundary.",
+        "clause": null
+      },
+      {
+        "rule_id": "advice.circulation_reachable_from_entrance",
+        "rule_title": "Every room must be reachable from the main entrance through doors",
+        "kind": "advice",
+        "severity": "error",
+        "status": "fail",
+        "provisional": false,
+        "measured": null,
+        "limit": null,
+        "unit": null,
+        "affected": {
+          "room_ids": [
+            "895dfaef-b74a-447d-aa50-c672615cc796",
+            "6ff3f949-67b7-42e6-9e94-cf45338bdc6f",
+            "32c8cb65-5fbb-49c2-9a78-c20b9ca0ba82",
+            "0e972cd3-182f-4b1a-a346-0e99486a0f08",
+            "3d421f15-b47a-492d-94ce-fd72a92df093",
+            "1892a971-1cd5-45fc-860c-428c745e18b1",
+            "d906c83b-65bc-4233-83f2-80dda6fa3a08",
+            "f850c836-58bf-4df3-ad84-d7f7f1559c73",
+            "8b2bdbc2-28eb-407c-bb84-6c6fc0599545"
+          ]
+        },
+        "message": "9 room(s) unreachable from entrance: Lobby, Kitchen, Dining, Store, Bedroom 1, Master Bedroom, Common Bath, Bedroom 2, Master Bath",
+        "fix_hint": "Add a door so the isolated room(s) can be reached from the entrance.",
+        "clause": null
+      }
+    ],
+    "legal_summary": {
+      "total": 10,
+      "passed": 6,
+      "failed": 2,
+      "not_applicable": 2,
+      "by_severity": {
+        "error": 2
+      },
+      "provisional_findings": 8
+    },
+    "recommendations_summary": {
+      "total": 14,
+      "passed": 11,
+      "failed": 3,
+      "not_applicable": 0,
+      "by_severity": {
+        "warning": 2,
+        "error": 1
+      },
+      "provisional_findings": 3
+    },
+    "is_legally_compliant": true,
+    "is_legally_compliant_including_provisional": false
+  }
+}
