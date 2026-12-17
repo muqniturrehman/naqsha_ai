@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import logging
+from typing import Literal
 
 from fastapi import APIRouter, Depends
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field
 
 from ...ai.llm import LLM
 from ...ai.nl_edit import (
@@ -15,10 +17,13 @@ from ...ai.nl_edit import (
     explain_finding,
     suggest_fixes,
 )
+from ...ai.variants import Variant, generate_variants
 from ...engine import check_plan
+from ...estimate import AreaSchedule, CostEstimate, area_schedule, estimate_cost
 from ...export.pdf import build_pdf
 from ...geometry.openings import place_default_openings
 from ...geometry.walls import regenerate_walls
+from ...models.plan import Brief, Plan, Plot
 from ...rules.loader import load_rules
 from ..deps import get_llm
 from ..errors import APIError
@@ -43,7 +48,6 @@ from ..schemas import (
     SuggestFixesRequest,
     SuggestFixesResponse,
 )
-from fastapi.responses import Response
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/plans", tags=["plans"])
@@ -257,6 +261,7 @@ def export_pdf(req: ExportPdfRequest) -> Response:
         pdf_bytes = build_pdf(
             plan=req.plan, report=report,
             project_name=req.project_name, snapshot_png_b64=snap,
+            cost_tier=req.cost_tier, rate_per_sqft=req.rate_per_sqft,
         )
     except Exception as e:
         logger.exception("export_pdf failed")
@@ -287,3 +292,44 @@ def export_dxf() -> None:
         ),
         status_code=501,
     )
+
+
+# ---------- Pre-demo: estimate (area schedule + cost) and variants ----------
+
+
+class EstimateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    plan: Plan
+    tier: Literal["economy", "standard", "premium"] = "standard"
+    rate_per_sqft: float | None = Field(default=None, gt=0, le=100_000)
+
+
+class EstimateResponse(BaseModel):
+    schedule: AreaSchedule
+    cost: CostEstimate
+
+
+@router.post("/estimate", response_model=EstimateResponse,
+             summary="Room-by-room area schedule + indicative PKR cost/materials")
+def estimate(req: EstimateRequest) -> EstimateResponse:
+    return EstimateResponse(
+        schedule=area_schedule(req.plan),
+        cost=estimate_cost(req.plan, req.tier, req.rate_per_sqft),
+    )
+
+
+class VariantsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    brief: Brief
+    plot: Plot
+    base_plan: Plan | None = None
+
+
+class VariantsResponse(BaseModel):
+    variants: list[Variant]
+
+
+@router.post("/variants", response_model=VariantsResponse,
+             summary="Three design variants for one brief, scored side by side")
+def variants(req: VariantsRequest) -> VariantsResponse:
+    return VariantsResponse(variants=generate_variants(req.brief, req.plot, req.base_plan))

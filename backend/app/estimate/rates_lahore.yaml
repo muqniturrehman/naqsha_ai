@@ -1,0 +1,67 @@
+# Indicative construction-cost assumptions for Lahore (PKR), used by the
+# cost & materials estimator.  These are MARKET ESTIMATES, not bylaws: the
+# estimator labels every number as indicative and the user can override the
+# rate per sq ft in the UI.  Update this file when prices move.
+#
+# Sources checked 2026-12-17 (figures vary a lot between contractors):
+#   * zameen.com construction-cost calculator, Lahore: all-in ~PKR 4,500-4,800
+#     per sq ft (8 marla, Feb 2026: 4,504; 1,000 sq ft, Jun 2025: 4,801).
+#   * gloriousbuilders.com (Apr 2026): economy turnkey PKR 5,200-5,500/sq ft;
+#     grey structure PKR 2,560-2,875/sq ft; steel ~252-289/kg, cement
+#     ~1,575-1,640/bag, bricks ~24/nos.
+#   * toolsfluent.com guide (Jul 2026): cement ~1,350/bag, steel ~305/kg,
+#     brick ~22, sand ~65/cft, crush ~105/cft.
+# Quantity-per-sq-ft thumb rules differ by 3-4x between those sources
+# (load-bearing vs framed, G vs G+1).  The mid-range values below are a
+# pre-design indication only — get a BOQ from a contractor.
+currency: PKR
+as_of: "2026-12"
+city: Lahore
+
+tiers:
+  economy:
+    label: Economy
+    rate_per_sqft: 4500
+    labour_per_sqft: 450
+    note: "Basic finishes, local fittings, ceramic tiles."
+  standard:
+    label: Standard
+    rate_per_sqft: 5500
+    labour_per_sqft: 550
+    note: "A-grade materials, porcelain tiles, mid-range fittings."
+  premium:
+    label: Premium
+    rate_per_sqft: 7500
+    labour_per_sqft: 700
+    note: "Marble/imported tiles, premium fittings, false ceilings."
+
+# Grey-structure materials per sq ft of covered area.
+materials:
+  - key: bricks
+    label: Bricks (first class)
+    unit: nos
+    qty_per_sqft: 25
+    unit_price: 22
+  - key: cement
+    label: Cement (50 kg bags)
+    unit: bags
+    qty_per_sqft: 0.30
+    unit_price: 1450
+  - key: steel
+    label: Steel (Grade-60 rebar)
+    unit: kg
+    qty_per_sqft: 2.5
+    unit_price: 280
+  - key: sand
+    label: Sand (Chenab/Ravi)
+    unit: cft
+    qty_per_sqft: 1.8
+    unit_price: 80
+  - key: crush
+    label: Crush (Sargodha bajri)
+    unit: cft
+    qty_per_sqft: 1.0
+    unit_price: 150
+
+# Types that are not roofed construction (excluded from the costed area).
+uncovered_types: [lawn, open_courtyard]

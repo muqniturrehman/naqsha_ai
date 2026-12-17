@@ -59,6 +59,16 @@ class PlanVersion(Base):
     project: Mapped[Project] = relationship(back_populates="versions")
 
 
+class ShareLink(Base):
+    """Read-only share link: an unguessable token pinned to one plan version."""
+    __tablename__ = "share_links"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    token: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"))
+    version: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(default=_utcnow)
+
+
 # Engine + session factory are built lazily so tests can switch the URL.
 
 _engine = None
