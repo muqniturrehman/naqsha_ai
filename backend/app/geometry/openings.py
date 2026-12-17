@@ -50,6 +50,94 @@ HABITABLE_TYPES = {
 OPEN_AIR_TYPES = {RoomType.open_courtyard, RoomType.lawn, RoomType.car_porch}
 
 
+HUB_TYPES = PASSAGE_TYPES | {RoomType.open_courtyard}
+BATH_TYPES = {RoomType.bathroom, RoomType.attached_bath}
+# Rooms we never walk *through* to reach another room.
+DEAD_END_TYPES = BATH_TYPES | {RoomType.store, RoomType.laundry, RoomType.stair}
+# Outdoor rooms that do not need to be reached from inside.
+UNREACHED_OK_TYPES = {RoomType.lawn, RoomType.car_porch}
+# Pairs that must not share a door.  Mirrors the `rooms_not_door_adjacent`
+# advice rules in rules/advice_pk_home.yaml (kept in sync by a unit test).
+FORBIDDEN_DOOR_PAIRS = {
+    frozenset({RoomType.bedroom, RoomType.kitchen}),
+    frozenset({RoomType.master_bedroom, RoomType.kitchen}),
+    frozenset({RoomType.kitchen, RoomType.drawing_room}),
+}
+
+
+def _door_forbidden(a: RoomType, b: RoomType) -> bool:
+    if frozenset({a, b}) in FORBIDDEN_DOOR_PAIRS:
+        return True
+    # A bath opens only to a hub or a bedroom, never to the kitchen etc.
+    for x, y in ((a, b), (b, a)):
+        if x in BATH_TYPES and y not in HUB_TYPES | {
+            RoomType.bedroom, RoomType.master_bedroom, RoomType.servant_quarter,
+        }:
+            return True
+    return False
+
+
+def _pass_through_cost(t: RoomType) -> int:
+    if t in HUB_TYPES:
+        return 0
+    if t in {RoomType.car_porch, RoomType.drawing_room}:
+        return 1
+    if t in {RoomType.kitchen, RoomType.prayer_room, RoomType.servant_quarter}:
+        return 2
+    return 3  # bedrooms: last resort
+
+
+def _repair_connectivity(plan, rooms, entrance_room_id, door_walls, add_door) -> None:
+    from collections import defaultdict, deque
+
+    def graph() -> dict[str, set[str]]:
+        g: dict[str, set[str]] = defaultdict(set)
+        for w in plan.walls:
+            if w.id in door_walls and not w.exterior and len(w.room_ids) == 2:
+                a, b = str(w.room_ids[0]), str(w.room_ids[1])
+                g[a].add(b)
+                g[b].add(a)
+        return g
+
+    failed: set = set()
+    for _ in range(len(rooms) * 2):
+        g = graph()
+        seen = {entrance_room_id}
+        q = deque([entrance_room_id])
+        while q:
+            r = q.popleft()
+            if rooms[r].type in DEAD_END_TYPES and r != entrance_room_id:
+                continue
+            for n in g.get(r, ()):
+                if n not in seen:
+                    seen.add(n)
+                    q.append(n)
+        missing = {
+            rid for rid, rm in rooms.items()
+            if rid not in seen and rm.type not in UNREACHED_OK_TYPES
+        }
+        if not missing:
+            return
+        best: tuple[tuple, Wall] | None = None
+        for w in plan.walls:
+            if w.exterior or len(w.room_ids) != 2 or w.id in door_walls or w.id in failed:
+                continue
+            a, b = str(w.room_ids[0]), str(w.room_ids[1])
+            for r, u in ((a, b), (b, a)):
+                if r not in seen or u not in missing:
+                    continue
+                rt, ut = rooms[r].type, rooms[u].type
+                if rt in DEAD_END_TYPES or _door_forbidden(rt, ut):
+                    continue
+                key = (_pass_through_cost(rt), -wall_length(w))
+                if best is None or key < best[0]:
+                    best = (key, w)
+        if best is None:
+            return
+        if not add_door(best[1]):
+            failed.add(best[1].id)
+
+
 DEFAULT_DOOR_WIDTH = 3.0
 DEFAULT_DOOR_HEIGHT = 7.0
 DEFAULT_ENTRANCE_WIDTH = 3.5
@@ -145,31 +233,64 @@ def place_default_openings(plan: Plan) -> list[Opening]:
             openings.append(door)
             entrance_wall_id = ew.id
 
-    # 2. One interior door per non-passage, non-open-air room onto a passage.
+    entrance_room_id: str | None = None
+    if entrance_wall_id is not None:
+        ew = next(w for w in plan.walls if w.id == entrance_wall_id)
+        entrance_room_id = str(ew.room_ids[0])
+
+    door_walls: set = set()
+
+    def _add_door(w: Wall) -> bool:
+        if w.id in door_walls:
+            return True
+        door = _place_opening(
+            w, OpeningType.door, DEFAULT_DOOR_WIDTH, DEFAULT_DOOR_HEIGHT,
+        )
+        if door is None:
+            return False
+        openings.append(door)
+        door_walls.add(w.id)
+        return True
+
+    # 2a. Attached baths open into the bedroom they are attached to.
+    handled: set[str] = set()
     for rid, room in rooms.items():
-        if room.type in OPEN_AIR_TYPES or room.type in PASSAGE_TYPES:
+        if room.type != RoomType.attached_bath or room.attached_to is None:
+            continue
+        host = str(room.attached_to)
+        shared = [w for w in _walls_for_room(plan, rid) if _other_room(w, rid) == host]
+        shared.sort(key=wall_length, reverse=True)
+        if any(_add_door(w) for w in shared):
+            handled.add(rid)
+
+    # 2b. One interior door per room onto a hub (passage or sehan).
+    # NOTE (bug fix): earlier versions skipped any room that held the
+    # entrance door, so the drawing room never got an inner door and the
+    # whole house was cut off from the entrance.
+    for rid, room in rooms.items():
+        if rid in handled or room.type in OPEN_AIR_TYPES or room.type in PASSAGE_TYPES:
             continue
         pick: tuple[float, Wall] | None = None
-        skip = False
         for w in _walls_for_room(plan, rid):
-            if entrance_wall_id is not None and w.id == entrance_wall_id:
-                skip = True
-                break
             other = _other_room(w, rid)
-            if other is None:
+            if other is None or other not in rooms:
                 continue
-            other_room = rooms.get(other)
-            if other_room and other_room.type in PASSAGE_TYPES:
-                L = wall_length(w)
-                if pick is None or L > pick[0]:
-                    pick = (L, w)
-        if skip or pick is None:
-            continue
-        door = _place_opening(
-            pick[1], OpeningType.door, DEFAULT_DOOR_WIDTH, DEFAULT_DOOR_HEIGHT,
-        )
-        if door:
-            openings.append(door)
+            other_room = rooms[other]
+            if other_room.type not in HUB_TYPES:
+                continue
+            if _door_forbidden(room.type, other_room.type):
+                continue
+            L = wall_length(w)
+            if L >= DEFAULT_DOOR_WIDTH + 2 * CORNER_MARGIN and (pick is None or L > pick[0]):
+                pick = (L, w)
+        if pick is not None:
+            _add_door(pick[1])
+
+    # 2c. Connectivity repair: keep adding the cheapest door from the
+    # reachable part of the house to an unreachable room until every room
+    # can be walked to from the entrance (or no legal door is left).
+    if entrance_room_id is not None:
+        _repair_connectivity(plan, rooms, entrance_room_id, door_walls, _add_door)
 
     # 3. Window per habitable room on its longest exterior wall.
     for rid, room in rooms.items():

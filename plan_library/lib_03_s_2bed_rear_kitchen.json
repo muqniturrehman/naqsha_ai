@@ -166,8 +166,8 @@
         },
         {
           "id": "36b544d3-3bcb-523e-9e7c-3319fdd8a812",
-          "type": "store",
-          "name": "Store",
+          "type": "dining",
+          "name": "Dining",
           "polygon": {
             "outer": [
               {
@@ -192,8 +192,8 @@
         },
         {
           "id": "91262604-28e0-5c05-81d8-477196a25677",
-          "type": "dining",
-          "name": "Dining",
+          "type": "kitchen",
+          "name": "Kitchen",
           "polygon": {
             "outer": [
               {
@@ -270,8 +270,8 @@
         },
         {
           "id": "a361cccf-4b5c-5096-9593-2a4315423cb7",
-          "type": "kitchen",
-          "name": "Kitchen",
+          "type": "store",
+          "name": "Store",
           "polygon": {
             "outer": [
               {
