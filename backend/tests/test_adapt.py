@@ -18,7 +18,7 @@ def _load(name: str):
 
 class TestAdaptToPlot:
     def test_identity(self):
-        plan = _load("lib_01_s_3bed_east_kitchen.json")
+        plan = _load("lib_01_s_2bed_east_kitchen.json")
         same = adapt_to_plot(plan, 25.0, 45.0)
         assert same.plot.width_ft == 25.0 and same.plot.depth_ft == 45.0
         # Every room's area unchanged.
@@ -30,7 +30,7 @@ class TestAdaptToPlot:
             assert room_polygon(r2).area == pytest.approx(room_polygon(r1).area)
 
     def test_small_stretch_within_15pct(self):
-        plan = _load("lib_01_s_3bed_east_kitchen.json")
+        plan = _load("lib_01_s_2bed_east_kitchen.json")
         # +10% width, -5% depth — within ±15%.
         adapted = adapt_to_plot(plan, 27.5, 42.75)
         assert adapted.plot.width_ft == 27.5
@@ -42,17 +42,17 @@ class TestAdaptToPlot:
         assert total_new == pytest.approx(expected_new, rel=1e-6)
 
     def test_rejects_too_wide(self):
-        plan = _load("lib_01_s_3bed_east_kitchen.json")
+        plan = _load("lib_01_s_2bed_east_kitchen.json")
         with pytest.raises(AdaptationError, match="width scale"):
             adapt_to_plot(plan, 30.0, 45.0)  # +20% on width
 
     def test_rejects_too_deep(self):
-        plan = _load("lib_01_s_3bed_east_kitchen.json")
+        plan = _load("lib_01_s_2bed_east_kitchen.json")
         with pytest.raises(AdaptationError, match="depth scale"):
             adapt_to_plot(plan, 25.0, 55.0)  # +22% on depth
 
     def test_rejects_non_positive(self):
-        plan = _load("lib_01_s_3bed_east_kitchen.json")
+        plan = _load("lib_01_s_2bed_east_kitchen.json")
         with pytest.raises(AdaptationError, match="must be positive"):
             adapt_to_plot(plan, 0.0, 45.0)
 
@@ -62,7 +62,7 @@ class TestAdaptToPlot:
         from app.checks.registry import run_check
         from app.models.rule import AppliesTo, Rule, RuleKind
 
-        plan = _load("lib_01_s_3bed_east_kitchen.json")
+        plan = _load("lib_01_s_2bed_east_kitchen.json")
         adapted = adapt_to_plot(plan, 27.0, 44.0)
 
         # Walls regenerate without error on the scaled plan.
@@ -86,7 +86,7 @@ class TestAdaptToPlot:
 
     def test_drops_walls_and_openings(self):
         """Adaptation invalidates the wall list; caller must regenerate."""
-        plan = _load("lib_01_s_3bed_east_kitchen.json")
+        plan = _load("lib_01_s_2bed_east_kitchen.json")
         plan_with_walls = plan.model_copy(update={"walls": regenerate_walls(plan)})
         assert plan_with_walls.walls  # sanity
         adapted = adapt_to_plot(plan_with_walls, 26.0, 44.0)

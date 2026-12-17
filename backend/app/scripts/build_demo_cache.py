@@ -53,13 +53,11 @@ def _keywords(text: str) -> list[str]:
 # key, so a card click always beats the looser eval-brief entries.
 LANDING_CARDS = [
     ("card_family", "S",
-     "5 marla, south-facing, 3 bedrooms with attached bath for the master, "
-     "drawing room near the gate, TV lounge and a car porch."),
+     "5 marla, south-facing, 2 bedrooms with attached bath for the master, drawing room near the gate, TV lounge, store and a car porch."),
     ("card_sehan", "N",
-     "5 marla, north-facing, 3 bedrooms, sehan in the middle, drawing room, "
-     "car porch and a store."),
+     "5 marla, north-facing, 2 bedrooms with attached baths, sehan in the middle, drawing room and a car porch."),
     ("card_compact", "E",
-     "5 marla, east-facing, 2 bedrooms, drawing room, TV lounge, open kitchen, car porch."),
+     "5 marla, east-facing, 2 bedrooms, drawing room with guest bath, dining, TV lounge, car porch."),
 ]
 
 

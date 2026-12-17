@@ -47,15 +47,15 @@ def _rooms_spec(plan) -> list[dict]:
 
 
 def _mutate_kitchen_bigger(plan) -> list[dict]:
-    """Return a rooms_spec where the Kitchen is 2 ft wider on the left,
-    the Dining is narrower on the right, and TV lounge grows down by 2 ft
-    while Store shrinks up by 2 ft so the geometry stays consistent."""
+    """Return a rooms_spec where the Kitchen is 1 ft wider on the left and
+    the TV Lounge is 1 ft narrower on the right, so the shared wall moves
+    and the geometry stays consistent."""
     spec = _rooms_spec(plan)
     for r in spec:
         if r["name"] == "Kitchen":
-            r["x1"] = 14.0  # was 16.0
-        elif r["name"] == "Dining":
-            r["x2"] = 14.0  # was 16.0
+            r["x1"] = 14.0  # was 15.0
+        elif r["name"] == "TV Lounge":
+            r["x2"] = 14.0  # was 15.0
     return spec
 
 
@@ -70,11 +70,11 @@ class TestApplyNLEdit:
         assert result.clarifying_question is None
         assert result.plan is not None
         assert result.diff is not None
-        # Kitchen and Dining should be modified; nothing added/removed.
+        # Kitchen and TV Lounge should be modified; nothing added/removed.
         modified_names = {
             d.name for d in result.diff.rooms if d.change == "modified"
         }
-        assert modified_names == {"Kitchen", "Dining"}
+        assert modified_names == {"Kitchen", "TV Lounge"}
         assert result.diff.added_ids == []
         assert result.diff.removed_ids == []
         # Walls regenerated and report ran.

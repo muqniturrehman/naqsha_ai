@@ -193,6 +193,13 @@ def _place_opening(
     )
 
 
+def _on_side_boundary(plan: Plan, w: Wall, tol: float = 0.05) -> bool:
+    """True if the wall lies on the left or right plot boundary."""
+    W = plan.plot.width_ft
+    return (abs(w.a.x) < tol and abs(w.b.x) < tol) or (
+        abs(w.a.x - W) < tol and abs(w.b.x - W) < tol)
+
+
 def place_default_openings(plan: Plan) -> list[Opening]:
     """Return a list of Openings for `plan`, using the heuristics above.
 
@@ -296,17 +303,34 @@ def place_default_openings(plan: Plan) -> list[Opening]:
     for rid, room in rooms.items():
         if room.type not in HABITABLE_TYPES:
             continue
-        ext_walls = [w for w in _walls_for_room(plan, rid) if w.exterior]
-        if not ext_walls:
-            continue
-        ext_walls.sort(key=wall_length, reverse=True)
-        win = _place_opening(
-            ext_walls[0], OpeningType.window,
-            DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT, sill=DEFAULT_WINDOW_SILL,
-            exterior_facing=True,
-        )
-        if win:
-            openings.append(win)
+        # Candidates: exterior walls, then walls onto an open-air room
+        # (porch, lawn, sehan).  Side walls on the plot boundary are party
+        # walls with the neighbours in a Lahore row of houses, so a window
+        # goes there only when nothing else is available.
+        cands: list[tuple[tuple, Wall, bool]] = []
+        for w in _walls_for_room(plan, rid):
+            if w.exterior:
+                is_ext = True
+            else:
+                other = _other_room(w, rid)
+                # Roofed car porch does not count as outside air (matches
+                # app.checks.common.wall_is_exterior_from).
+                if other is None or rooms[other].type not in {
+                        RoomType.open_courtyard, RoomType.lawn}:
+                    continue
+                is_ext = False
+            side = _on_side_boundary(plan, w)
+            cands.append(((side, -wall_length(w)), w, is_ext))
+        cands.sort(key=lambda c: c[0])
+        for _, w, is_ext in cands:
+            win = _place_opening(
+                w, OpeningType.window,
+                DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT, sill=DEFAULT_WINDOW_SILL,
+                exterior_facing=is_ext,
+            )
+            if win:
+                openings.append(win)
+                break
 
     # 4. Ventilator per bathroom.
     for rid, room in rooms.items():
@@ -315,7 +339,7 @@ def place_default_openings(plan: Plan) -> list[Opening]:
         ext = [w for w in _walls_for_room(plan, rid) if w.exterior]
         vw: Wall | None = None
         if ext:
-            ext.sort(key=wall_length, reverse=True)
+            ext.sort(key=lambda w: (_on_side_boundary(plan, w), -wall_length(w)))
             vw = ext[0]
             is_ext = True
         else:
