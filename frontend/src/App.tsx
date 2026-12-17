@@ -3,6 +3,7 @@ import { Loader2, Lock } from 'lucide-react';
 import { api } from './api/client';
 import { DesigningView } from './components/DesigningView';
 import { Landing } from './components/Landing';
+import { Present } from './components/Present';
 import { PlanCanvas } from './components/PlanCanvas';
 import { RightInspector } from './components/RightInspector';
 import { Toasts } from './components/Toasts';
@@ -44,6 +45,7 @@ export default function App() {
     );
   else if (running) body = <DesigningView />;
   else if (screen === 'landing') body = <Landing />;
+  else if (screen === 'present') body = <Present />;
   else body = <Workspace />;
 
   return (

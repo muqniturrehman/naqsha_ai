@@ -99,7 +99,7 @@ export interface Toast {
 }
 
 // Pre-demo UI state: guided flow, left-panel tabs, read-only share view.
-export type Screen = 'landing' | 'workspace';
+export type Screen = 'landing' | 'workspace' | 'present';
 export type LeftTab = 'brief' | 'checks' | 'cost' | 'areas' | 'ai' | 'library';
 export type CostTier = 'economy' | 'standard' | 'premium';
 

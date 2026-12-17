@@ -59,7 +59,7 @@
   fix_hint: "Add a window on an exterior wall or a wall that faces the open courtyard."
 
 - id: advice.drawing_room_has_exterior_window
-  title: Drawing room must have at least one exterior window
+  title: Drawing room and TV lounge should each have an exterior window
   kind: advice
   applies_to:
     plot_size_marla: {min: 0, max: 100}

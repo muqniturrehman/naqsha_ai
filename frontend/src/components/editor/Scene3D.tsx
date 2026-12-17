@@ -20,7 +20,7 @@ type CameraMode = 'orbit' | 'cutaway' | 'street';
 
 const CUTAWAY_HEIGHT_FT = 4;
 
-export function Scene3D() {
+export function Scene3D({ autoFly = false }: { autoFly?: boolean } = {}) {
   const plan = useStore((s) => s.plan);
   const selection = useStore((s) => s.editor.selection);
   const select = useStore((s) => s.select);
@@ -30,7 +30,7 @@ export function Scene3D() {
   const [wallHeightFt, setWallHeightFt] = useState(DEFAULT_WALL_HEIGHT_FT);
   const [showFurniture, setShowFurniture] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
-  const [fly, setFly] = useState(false);
+  const [fly, setFly] = useState(autoFly);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const scene: SceneData | null = useMemo(
