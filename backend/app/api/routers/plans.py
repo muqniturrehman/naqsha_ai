@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from typing import Literal
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import Response, StreamingResponse
@@ -272,11 +273,18 @@ def export_pdf(req: ExportPdfRequest) -> Response:
 
     safe_name = (req.project_name or "plan").replace('"', "").strip() or "plan"
     filename = f"{safe_name}.pdf".replace(" ", "_")
+    # HTTP headers are latin-1: an Urdu name or an em dash used to crash this
+    # endpoint with a 500.  Send an ASCII fallback plus the RFC 5987 UTF-8 name.
+    ascii_name = filename.encode("ascii", "ignore").decode() or "plan.pdf"
+    if ascii_name in (".pdf", "_.pdf"):
+        ascii_name = "plan.pdf"
+    disposition = (f'attachment; filename="{ascii_name}"; '
+                   f"filename*=UTF-8''{quote(filename)}")
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Content-Disposition": disposition,
             "Cache-Control": "no-store",
         },
     )

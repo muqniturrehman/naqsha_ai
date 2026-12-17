@@ -5,7 +5,6 @@ engine's checks run for real, but the LLM is scripted.
 """
 from __future__ import annotations
 
-import copy
 import json
 
 import pytest
@@ -250,6 +249,7 @@ def api_client(tmp_path, monkeypatch):
     """A TestClient wired to a per-test SQLite file and the MockLLM factory
     (each test overrides the factory with set_llm_factory)."""
     from fastapi.testclient import TestClient
+
     from app.api import db as db_module
     from app.api.deps import reset_llm_factory
     from app.api.main import app

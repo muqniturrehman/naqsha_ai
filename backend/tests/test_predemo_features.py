@@ -97,3 +97,11 @@ def test_pdf_has_new_pages(client, plan):
                                                "project_name": "T", "cost_tier": "economy"})
     assert r.status_code == 200
     assert r.content.count(b"/Type /Page") - r.content.count(b"/Type /Pages") >= 5
+
+
+@pytest.mark.parametrize("name", ["Ahmed Residence — Johar Town", "احمد کا گھر"])
+def test_pdf_export_survives_non_latin_project_names(client, plan, name):
+    r = client.post("/plans/export/pdf", json={"plan": json.loads(plan.model_dump_json()),
+                                               "project_name": name})
+    assert r.status_code == 200, r.text
+    assert "filename*=UTF-8''" in r.headers["content-disposition"]

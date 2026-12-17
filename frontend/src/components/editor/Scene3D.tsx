@@ -235,6 +235,9 @@ function CameraRig({ mode, scene }: { mode: CameraMode; scene: SceneData }) {
     } else {
       camera.lookAt(...c.target);
     }
+    // Only re-frame when the mode or plot size changes, not on every edit
+    // (that would yank the camera while the user is working).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, scene.plotWidthFt, scene.plotDepthFt, camera, controls]);
   return null;
 }
