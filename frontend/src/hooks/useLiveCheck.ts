@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '@/api/client';
 import { useStore } from '@/state/store';
 import type { Plan } from '@/types/plan';
+import { registerWalls } from '@/lib/wallSig';
 
 const DEBOUNCE_MS = 400;
 
@@ -68,7 +69,10 @@ const lastDerived: { plan: Plan | null } = { plan: null };
 function useLiveCheckWriteBack() {
   const writeBack = useRef((plan: Plan) => {
     useStore.setState((s) => {
-      const next = s.plan ? { ...s.plan, walls: plan.walls, openings: plan.openings } : plan;
+      const next = registerWalls(
+        s.plan ? { ...s.plan, walls: plan.walls, openings: plan.openings } : plan,
+        plan,
+      );
       lastDerived.plan = next;
       return { plan: next };
     });

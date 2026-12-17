@@ -3,17 +3,26 @@
 // path — "precision on demand" per CLAUDE.md.
 import { useState } from 'react';
 import { useStore } from '@/state/store';
-import type { Plan, RoomType, Opening, Wall } from '@/types/plan';
+import type { Furniture1, Plan, RoomType, Opening, Wall } from '@/types/plan';
 import { FtInInput } from './FtInInput';
 import {
   getRoomRect,
   renameRoom,
-  setRoomType,
+  setRoomTypeFurnished,
   updateRoomRect,
 } from '@/lib/edit';
 import { rooms as planRooms, walls as planWalls, wallLength } from '@/lib/geometry';
 import { roomColor } from '@/lib/roomColors';
 import { ftToFtIn, sqFt } from '@/lib/format';
+import {
+  CATALOGUE,
+  furnitureLabel,
+  itemRect,
+  makeItem,
+  refurnishRoom,
+  rotateItem,
+  type FurnitureKind,
+} from '@/lib/furniture';
 
 const ROOM_TYPES: RoomType[] = [
   'bedroom', 'master_bedroom', 'bathroom', 'attached_bath',
@@ -47,6 +56,9 @@ export function Inspector() {
   }
   if (selection.kind === 'opening') {
     return <OpeningInspector plan={plan} openingId={selection.id} />;
+  }
+  if (selection.kind === 'furniture') {
+    return <FurnitureInspector plan={plan} itemId={selection.id} />;
   }
   return <div className="text-xs text-ink-muted">Nothing to edit.</div>;
 }
@@ -84,7 +96,7 @@ function RoomInspector({ plan, roomId }: { plan: Plan; roomId: string }) {
         <select
           className="input"
           value={room.type}
-          onChange={(e) => commit(setRoomType(plan, roomId, e.target.value as RoomType))}
+          onChange={(e) => commit(setRoomTypeFurnished(plan, roomId, e.target.value as RoomType))}
         >
           {ROOM_TYPES.map((t) => (
             <option key={t} value={t}>
@@ -158,6 +170,130 @@ function RoomInspector({ plan, roomId }: { plan: Plan; roomId: string }) {
           Use for attached baths pointing at their bedroom.
         </p>
       </More>
+
+      <RoomFurniture plan={plan} roomId={roomId} />
+    </div>
+  );
+}
+
+// ---------- Furniture ----------
+
+function RoomFurniture({ plan, roomId }: { plan: Plan; roomId: string }) {
+  const commit = useStore((s) => s.commit);
+  const select = useStore((s) => s.select);
+  const [adding, setAdding] = useState<FurnitureKind | ''>('');
+  const items = (plan.furniture ?? []).filter((f) => f.room_id === roomId);
+  const rect = getRoomRect(plan, roomId)!;
+  return (
+    <div className="space-y-2 border-t border-line pt-3">
+      <div className="flex items-center justify-between">
+        <div className="label">Furniture ({items.length})</div>
+        <div className="flex gap-1">
+          <button
+            className="rounded border border-line px-1.5 py-0.5 text-[11px] hover:bg-surface"
+            title="Replace with the default layout for this room type"
+            onClick={() => commit(refurnishRoom(plan, roomId))}
+          >
+            Auto-furnish
+          </button>
+          {items.length > 0 && (
+            <button
+              className="rounded border border-line px-1.5 py-0.5 text-[11px] text-fail hover:bg-surface"
+              onClick={() =>
+                commit({ ...plan, furniture: (plan.furniture ?? []).filter((f) => f.room_id !== roomId) })
+              }
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-1">
+        {items.map((f) => (
+          <button
+            key={f.id}
+            className="chip !text-[11px] hover:border-brand"
+            onClick={() => select({ kind: 'furniture', id: f.id })}
+          >
+            {furnitureLabel(f.kind)}
+          </button>
+        ))}
+      </div>
+      <div className="flex gap-1">
+        <select
+          className="input !py-1"
+          value={adding}
+          onChange={(e) => setAdding(e.target.value as FurnitureKind)}
+        >
+          <option value="">Add a piece…</option>
+          {CATALOGUE.map((c) => (
+            <option key={c.kind} value={c.kind}>
+              {c.label}
+            </option>
+          ))}
+        </select>
+        <button
+          className="btn-primary !px-2 !py-1 text-xs"
+          disabled={!adding}
+          onClick={() => {
+            if (!adding) return;
+            const item = makeItem(roomId, adding, rect.x + rect.w / 2, rect.y + rect.h / 2);
+            commit({ ...plan, furniture: [...(plan.furniture ?? []), item] });
+            select({ kind: 'furniture', id: item.id });
+            setAdding('');
+          }}
+        >
+          Add
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function FurnitureInspector({ plan, itemId }: { plan: Plan; itemId: string }) {
+  const commit = useStore((s) => s.commit);
+  const select = useStore((s) => s.select);
+  const item = (plan.furniture ?? []).find((f) => f.id === itemId);
+  if (!item) return <div className="text-xs text-ink-muted">Piece removed.</div>;
+  const r = itemRect(item);
+  const host = planRooms(plan).find((x) => x.id === item.room_id);
+  const update = (fn: (f: Furniture1) => Furniture1) =>
+    commit({ ...plan, furniture: (plan.furniture ?? []).map((f) => (f.id === itemId ? fn(f) : f)) });
+  return (
+    <div className="space-y-3 text-xs">
+      <div className="label !text-[11px]">Furniture</div>
+      <div className="text-sm font-semibold text-ink">{furnitureLabel(item.kind)}</div>
+      <div className="rounded border border-line bg-surface p-2 text-ink-muted">
+        {ftToFtIn(r.w)} × {ftToFtIn(r.h)} · in {host?.name ?? 'no room'}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <button className="btn !py-1.5 text-xs" onClick={() => update(rotateItem)}>
+          ↻ Rotate (R)
+        </button>
+        <button
+          className="btn !py-1.5 text-xs"
+          onClick={() => {
+            const copy = makeItem(item.room_id, item.kind as FurnitureKind, r.x + r.w / 2 + 1, r.y + r.h / 2 + 1, item.rotation_deg ?? 0);
+            commit({ ...plan, furniture: [...(plan.furniture ?? []), copy] });
+            select({ kind: 'furniture', id: copy.id });
+          }}
+        >
+          Duplicate
+        </button>
+      </div>
+      <button
+        className="w-full rounded-md border border-fail/40 py-1.5 text-xs font-medium text-fail hover:bg-fail/5"
+        onClick={() => {
+          commit({ ...plan, furniture: (plan.furniture ?? []).filter((f) => f.id !== itemId) });
+          select(null);
+        }}
+      >
+        Remove (Delete)
+      </button>
+      <p className="text-[11px] text-ink-muted">
+        Drag the piece on the plan to move it. Furniture is a visual aid and is
+        not part of the compliance check.
+      </p>
     </div>
   );
 }
