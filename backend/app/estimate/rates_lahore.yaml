@@ -35,7 +35,7 @@ tiers:
     labour_per_sqft: 700
     note: "Marble/imported tiles, premium fittings, false ceilings."
 
-# Grey-structure materials per sq ft of covered area.
+# Grey-structure materials per sq ft of built-up area.
 materials:
   - key: bricks
     label: Bricks (first class)

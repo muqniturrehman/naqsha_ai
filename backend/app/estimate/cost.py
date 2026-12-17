@@ -99,5 +99,5 @@ def estimate_cost(plan: Plan, tier: Tier = "standard",
         finishing_and_services=max(0, total - grey),
         disclaimer=("Indicative Lahore estimate for a pre-design conversation "
                     f"(rates as of {rates.get('as_of', '')}); not a BOQ or quotation. "
-                    "Covered area excludes open sehan and lawn."),
+                    "Built-up area includes the roofed car porch and excludes open sehan and lawn."),
     )

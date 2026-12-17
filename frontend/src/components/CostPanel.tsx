@@ -25,7 +25,7 @@ export function CostPanel() {
           {fmtPkr(c.total)}
         </div>
         <div className="mt-1 text-xs text-teal-50/80">
-          {fmtInt(c.costed_area_sqft)} sq ft covered × PKR {fmtInt(c.rate_per_sqft)}/sq ft
+          {fmtInt(c.costed_area_sqft)} sq ft built-up × PKR {fmtInt(c.rate_per_sqft)}/sq ft
         </div>
         <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/15">
           <div className="bg-teal-300" style={{ width: `${greyPct}%` }} />

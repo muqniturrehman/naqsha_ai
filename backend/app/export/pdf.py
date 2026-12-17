@@ -325,6 +325,7 @@ def _page_cover(pdf, plan: Plan, report: ComplianceReport, project_name: str,
              fontsize=10.5, color="#e6fffa")
     # KPI tiles
     legal_fail = sum(1 for f in report.legal if f.status == "fail")
+    legal_prov = sum(1 for f in report.legal if f.status == "fail" and f.provisional)
     advice_fail = sum(1 for f in report.recommendations if f.status == "fail")
     tiles = [
         ("Design score", f"{score:.0f}/100", "deterministic, rule-based"),
@@ -333,7 +334,7 @@ def _page_cover(pdf, plan: Plan, report: ComplianceReport, project_name: str,
         ("Indicative cost", fmt_pkr(cost.total),
          f"{cost.tier.title()} · PKR {cost.rate_per_sqft:,.0f}/sq ft"),
         ("Checks", f"{legal_fail} legal · {advice_fail} advice",
-         "issues flagged (see report)"),
+         f"issues flagged; {legal_prov} provisional"),
     ]
     for i, (k, v, sub) in enumerate(tiles):
         x = 0.07 + i * 0.218
@@ -345,6 +346,8 @@ def _page_cover(pdf, plan: Plan, report: ComplianceReport, project_name: str,
         fig.text(x + 0.012, 0.683, sub, fontsize=6, color="#6b7280")
     ax = fig.add_axes([0.2, 0.17, 0.6, 0.47])
     _mini_plan(ax, plan)
+    ax.text(plan.plot.width_ft / 2, -0.6, f"Road ({plot.facing.value}-facing)", ha="center",
+            va="top", fontsize=7, color="#6b7280", style="italic")
     # Big stamp
     fig.text(0.5, 0.105, "PRE-DESIGN AID — NOT AN APPROVED DRAWING",
              ha="center", fontsize=12, fontweight="bold", color="#b91c1c",
@@ -408,7 +411,7 @@ def _page_cost(pdf, cost: CostEstimate, project_name: str) -> None:
     _header(fig, "Indicative cost & materials", project_name)
     fig.text(0.07, 0.885, fmt_pkr(cost.total), fontsize=26, fontweight="bold", color=BRAND)
     fig.text(0.07, 0.86,
-             f"{cost.costed_area_sqft:,.0f} sq ft covered  x  PKR {cost.rate_per_sqft:,.0f}/sq ft  "
+             f"{cost.costed_area_sqft:,.0f} sq ft built-up  x  PKR {cost.rate_per_sqft:,.0f}/sq ft  "
              f"({cost.tier.title()}{', custom rate' if cost.rate_is_custom else ''})",
              fontsize=9, color="#374151")
     tiers = "   ·   ".join(f"{t.label}: PKR {t.rate_per_sqft:,.0f}/sq ft" for t in cost.tiers)
@@ -435,7 +438,7 @@ def _page_cost(pdf, cost: CostEstimate, project_name: str) -> None:
     ax.text(0.99, 0, f"Finishing & services {fmt_pkr(cost.finishing_and_services)}",
             va="center", ha="right", fontsize=8, color="#134e4a", fontweight="bold")
     fig.text(0.07, 0.43, cost.disclaimer, fontsize=7.5, color="#6b7280", wrap=True)
-    fig.text(0.07, 0.405, "Quantities use mid-range thumb rules per sq ft of covered area; "
+    fig.text(0.07, 0.405, "Quantities use mid-range thumb rules per sq ft of built-up area; "
              "real quantities depend on structure (load-bearing vs frame) and storeys.",
              fontsize=7.5, color="#6b7280")
     pdf.savefig(fig)
